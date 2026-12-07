@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+__pycache__
+*.pyc
+.tmp
+scripts/upstream_cache.json
+scripts/upstream_proofs.txt
