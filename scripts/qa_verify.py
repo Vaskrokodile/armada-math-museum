@@ -17,9 +17,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def start_server(directory: pathlib.Path) -> tuple[socketserver.TCPServer, int]:
+def start_server(directory: pathlib.Path) -> tuple[socketserver.ThreadingTCPServer, int]:
     handler = functools.partial(QuietHandler, directory=str(directory))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    httpd.daemon_threads = True
     port = httpd.server_address[1]
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
@@ -60,36 +61,39 @@ def main() -> None:
             # 1. Gallery landing page + scrolled grid check
             page.goto(base + "/", wait_until="networkidle")
             page.wait_for_timeout(1200)
-            page.screenshot(path=str(SCRATCH_DIR / "qa_gallery.png"), full_page=False)
+            page.screenshot(path=str(SCRATCH_DIR / "qa_gallery_v2.png"), full_page=False)
             page.locator("#gallery-controls").scroll_into_view_if_needed()
             page.wait_for_timeout(1000)
-            page.screenshot(path=str(SCRATCH_DIR / "qa_grid.png"), full_page=False)
+            page.screenshot(path=str(SCRATCH_DIR / "qa_grid_v2.png"), full_page=False)
 
-            # Check images loaded in viewport (eagerly scroll a bit to verify loaded imgs)
+            # Check images loaded in viewport
             img_info = page.evaluate("""() => {
-                const imgs = Array.from(document.querySelectorAll('img')).slice(0, 8);
+                const imgs = Array.from(document.querySelectorAll('img')).slice(0, 12);
                 return imgs.map(i => ({ src: i.getAttribute('src'), complete: i.complete, w: i.naturalWidth }));
             }""")
-            print("Gallery first-8 imgs:", [(x["src"], x["complete"], x["w"]) for x in img_info])
+            print("Gallery first-12 imgs:", [(x["src"], x["complete"], x["w"]) for x in img_info])
             assert all(x["complete"] and x["w"] > 0 for x in img_info), f"Broken gallery images: {img_info}"
 
-            # 2. Yang-Mills R1.H1 detail exhibit
+            # 2. Yang-Mills R1.H1 detail exhibit + lower plaque view
             page.goto(base + "/#/exhibit/wpc-yang-mills-existence-and-mass-gap-r1-h1", wait_until="networkidle")
-            page.wait_for_timeout(1400)
+            page.wait_for_timeout(1200)
             katex_ym = page.locator(".katex").count()
             katex_err_ym = page.locator(".katex-error").count()
             print(f"Yang-Mills detail: .katex={katex_ym}, .katex-error={katex_err_ym}")
             assert katex_ym > 0 and katex_err_ym == 0
-            page.screenshot(path=str(SCRATCH_DIR / "qa_yang_mills.png"), full_page=False)
+            page.screenshot(path=str(SCRATCH_DIR / "qa_yang_mills_v2.png"), full_page=False)
+            page.evaluate("() => window.scrollTo({ top: 580, behavior: 'instant' })")
+            page.wait_for_timeout(500)
+            page.screenshot(path=str(SCRATCH_DIR / "qa_detail_lower_v2.png"), full_page=False)
 
-            # 3. Weighing Matrix detail exhibit + test Read Proof toggle
+            # 3. Weighing Matrix detail exhibit
             page.goto(base + "/#/exhibit/weighingmatrix-weighing-matrix-conjecture-r2-h1", wait_until="networkidle")
             page.wait_for_timeout(1400)
             katex_wm = page.locator(".katex").count()
             katex_err_wm = page.locator(".katex-error").count()
             print(f"Weighing Matrix detail: .katex={katex_wm}, .katex-error={katex_err_wm}")
             assert katex_wm > 0 and katex_err_wm == 0
-            page.screenshot(path=str(SCRATCH_DIR / "qa_weighing_matrix.png"), full_page=False)
+            page.screenshot(path=str(SCRATCH_DIR / "qa_weighing_matrix_v2.png"), full_page=False)
 
             browser.close()
             if failed_urls:

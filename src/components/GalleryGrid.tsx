@@ -53,66 +53,66 @@ export function GalleryGrid({
   ];
 
   return (
-    <section id="gallery-controls" className="mx-auto max-w-[1400px] px-5 sm:px-8 py-12">
-      <div className="flex flex-col gap-6 border-b border-white/8 pb-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <section id="gallery-controls" className="mx-auto max-w-[1400px] px-6 sm:px-10 py-14">
+      <div className="border-t border-[#111111] pt-6 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F2F5FA]">
-              Curated Theorem Collection
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-[#111111]">
+              Exhibition Catalog
             </h2>
-            <p className="mt-1.5 text-sm text-[#9AA4B4]">
-              Click any sculpture plate to open its interactive 3D exhibition room, formal equation, and Lean 4 proof.
+            <p className="mt-1.5 text-sm text-[#525252]">
+              Select any sculpture plate to inspect the interactive 3D representation, formal equation, and Lean 4 proof.
             </p>
           </div>
 
-          <div className="w-full md:w-80">
-            <label htmlFor="museum-search" className="block text-xs font-medium text-[#9AA4B4] mb-1.5">
-              Search theorem, OEIS code, or problem
+          <div className="w-full md:w-72">
+            <label htmlFor="museum-search" className="block text-[11px] font-medium text-[#525252] mb-1">
+              Search theorem, OEIS code, or conjecture
             </label>
             <div className="relative">
               <MagnifyingGlass
-                size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9AA4B4]"
+                size={15}
+                className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[#525252]"
               />
               <input
                 id="museum-search"
                 type="search"
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="e.g. Yang-Mills, A131012, Weighing..."
-                className="w-full rounded-[2px] border border-white/15 bg-[#10141C] py-2 pl-9 pr-3 text-sm text-[#F2F5FA] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
+                placeholder="Yang-Mills, A131012, Weighing..."
+                className="w-full border-b border-[#111111]/30 bg-transparent py-2 pl-6 pr-2 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:border-[#111111] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#E2E2DF] py-3.5">
           {statusButtons.map((btn) => (
             <button
               key={btn.key}
               type="button"
               onClick={() => onStatusChange(btn.key)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`pb-0.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 statusFilter === btn.key
-                  ? "border-[#3B82F6] bg-[#3B82F6] text-[#FFFFFF]"
-                  : "border-white/12 bg-[#10141C] text-[#9AA4B4] hover:border-white/30 hover:text-[#F2F5FA]"
+                  ? "text-[#111111] border-b-2 border-[#111111]"
+                  : "text-[#666666] hover:text-[#111111]"
               }`}
             >
-              {btn.label} ({btn.count})
+              {btn.label} <span className="font-mono text-[11px] text-[#737373]">({btn.count})</span>
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           {WINGS.map((w) => (
             <button
               key={w}
               type="button"
               onClick={() => onWingChange(w)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`text-xs transition-colors whitespace-nowrap ${
                 wingFilter === w
-                  ? "border-[#60A5FA]/70 bg-[#151B26] text-[#F2F5FA]"
-                  : "border-white/8 bg-transparent text-[#9AA4B4] hover:border-white/20 hover:text-[#F2F5FA]"
+                  ? "font-medium text-[#D9381E]"
+                  : "text-[#666666] hover:text-[#111111]"
               }`}
             >
               {w}
@@ -122,9 +122,9 @@ export function GalleryGrid({
       </div>
 
       {exhibits.length === 0 ? (
-        <div className="my-16 rounded-[2px] border border-white/10 bg-[#10141C] p-12 text-center">
-          <p className="text-base font-medium text-[#F2F5FA]">No exhibits match the active filters.</p>
-          <p className="mt-1 text-sm text-[#9AA4B4]">Reset the search query or select All Solved above.</p>
+        <div className="my-12 border border-[#E2E2DF] bg-[#FAFAFA] p-12 text-center">
+          <p className="text-base font-medium text-[#111111]">No exhibits match the current filter.</p>
+          <p className="mt-1 text-sm text-[#525252]">Clear your search or return to All Solved.</p>
           <button
             type="button"
             onClick={() => {
@@ -132,13 +132,13 @@ export function GalleryGrid({
               onStatusChange("all");
               onQueryChange("");
             }}
-            className="mt-5 rounded-full border border-white/15 bg-[#151B26] px-4 py-2 text-xs font-medium text-[#F2F5FA] hover:border-[#3B82F6]"
+            className="mt-5 bg-[#111111] px-4 py-2 text-xs font-medium text-white hover:bg-[#D9381E] transition-colors"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
           {exhibits.map((ex) => (
             <ExhibitCard key={ex.id} exhibit={ex} onSelect={onSelectExhibit} />
           ))}

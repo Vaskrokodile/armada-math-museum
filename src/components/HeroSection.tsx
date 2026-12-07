@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import type { Exhibit } from "../types/exhibit";
-import { MuseumCanvas } from "../three/MuseumCanvas";
 
 interface HeroSectionProps {
   spotlightExhibits: Exhibit[];
@@ -11,86 +9,100 @@ interface HeroSectionProps {
   onOpenExhibit: (slug: string) => void;
 }
 
+const FRAME_ASPECTS = [
+  "aspect-[4/4]",
+  "aspect-[3/4.6]",
+  "aspect-[4/4.3]",
+  "aspect-[4/2.75]",
+  "aspect-[4/3.15]",
+  "aspect-[4/4.25]",
+];
+
 export function HeroSection({
   spotlightExhibits,
   onExploreCollection,
   onFilterMerged,
   onOpenExhibit,
 }: HeroSectionProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = spotlightExhibits[activeIdx] || spotlightExhibits[0];
-
   return (
-    <section className="border-b border-white/8 bg-[#090B0F]">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 px-5 sm:px-8 pt-12 pb-12 lg:pt-16 lg:pb-16 min-h-[78dvh] items-center">
+    <section className="bg-white">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 pt-8 sm:pt-12 pb-12">
+        {/* Atelier Meridian upper row: left rectangular archive tag + right giant Neo-Grotesk title */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="lg:col-span-5 flex flex-col items-start"
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="grid grid-cols-1 lg:grid-cols-12 items-end gap-4 pb-4"
         >
-          <span className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#60A5FA]">
-            Armada Archive · 126 Lean 4 Proofs
-          </span>
-
-          <h1 className="text-4xl sm:text-5xl xl:text-[56px] font-semibold tracking-tighter leading-[1.05] text-[#F2F5FA]">
-            The Mathematical Museum
-          </h1>
-
-          <p className="mt-5 max-w-[44ch] text-base text-[#9AA4B4] leading-relaxed">
-            Every solved theorem, reduction, and counterexample formalized in Lean 4 with zero sorry axioms.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onExploreCollection}
-              className="inline-flex items-center gap-2 rounded-full bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#2563EB] active:scale-[0.98] transition-all whitespace-nowrap"
-            >
-              <span>Explore Collection</span>
-              <ArrowRight size={16} weight="bold" />
-            </button>
-            <button
-              type="button"
-              onClick={onFilterMerged}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#10141C] px-5 py-2.5 text-sm font-medium text-[#F2F5FA] hover:border-[#3B82F6]/60 active:scale-[0.98] transition-all whitespace-nowrap"
-            >
-              <span>Merged Exhibits</span>
-            </button>
+          <div className="lg:col-span-6">
+            <span className="inline-block border border-[#111111]/45 px-2.5 py-0.5 text-[11px] font-medium text-[#111111]">
+              Archive 2026
+            </span>
+          </div>
+          <div className="lg:col-span-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-normal tracking-[-0.035em] leading-[1.0] text-[#111111]">
+              Armada Museum
+            </h1>
           </div>
         </motion.div>
 
-        <div className="lg:col-span-7 flex flex-col gap-3">
-          <div className="relative h-[360px] sm:h-[430px] lg:h-[470px] w-full">
-            <MuseumCanvas exhibit={current} />
-            <button
-              type="button"
-              onClick={() => onOpenExhibit(current.slug)}
-              className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#10141C]/90 px-3.5 py-1.5 text-xs font-medium text-[#F2F5FA] backdrop-blur-sm hover:border-[#3B82F6]/70 transition-colors"
-            >
-              <Sparkle size={14} weight="bold" className="text-[#60A5FA]" />
-              <span className="font-mono text-[#60A5FA]">{current.catalogNumber}</span>
-              <span className="max-w-[200px] sm:max-w-[300px] truncate">{current.title}</span>
-              <ArrowRight size={12} weight="bold" />
-            </button>
+        {/* Full-width 1px architectural divider rule */}
+        <div className="border-t border-[#111111]" />
+
+        {/* Lower row: left bold thesis, right concise curatorial prose + rectangular CTA */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 pb-10">
+          <div className="lg:col-span-4">
+            <p className="text-[15px] font-medium leading-snug text-[#111111] max-w-[28ch]">
+              More than a theorem archive — an exhibition of machine-verified mathematics.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {spotlightExhibits.map((ex, idx) => (
+          <div className="lg:col-start-7 lg:col-span-5">
+            <p className="text-[13.5px] leading-relaxed text-[#525252] max-w-[48ch]">
+              Presenting 126 formally proved conjectures, reductions, and constructions in Lean 4 without sorry, each paired with an interactive 3D geometric plate.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-5">
               <button
-                key={ex.id}
                 type="button"
-                onClick={() => setActiveIdx(idx)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                  idx === activeIdx
-                    ? "border-[#3B82F6] bg-[#3B82F6]/20 text-[#F2F5FA]"
-                    : "border-white/10 bg-[#10141C] text-[#9AA4B4] hover:text-[#F2F5FA]"
-                }`}
+                onClick={onExploreCollection}
+                className="inline-flex items-center gap-2 bg-[#111111] px-4 py-2 text-xs font-medium text-white hover:bg-[#D9381E] active:scale-[0.98] transition-colors whitespace-nowrap"
               >
-                {ex.catalogNumber} · {ex.title.split("(")[0].trim().slice(0, 24)}
+                <span>Explore Collection</span>
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={onFilterMerged}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111] underline underline-offset-4 decoration-[#111111]/30 hover:decoration-[#111111] transition-colors whitespace-nowrap"
+              >
+                <span>Merged Exhibits (19)</span>
+                <ArrowRight size={12} weight="bold" />
+              </button>
+            </div>
           </div>
+        </div>
+
+        {/* Atelier Meridian signature 6-column staggered-aspect-ratio museum wall strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-start">
+          {spotlightExhibits.slice(0, 6).map((ex, idx) => (
+            <button
+              key={ex.id}
+              type="button"
+              onClick={() => onOpenExhibit(ex.slug)}
+              className="group text-left focus:outline-none"
+            >
+              <div className={`w-full overflow-hidden bg-[#F3F3F1] p-2 flex items-center justify-center ${FRAME_ASPECTS[idx] || "aspect-[4/4]"}`}>
+                <img
+                  src={ex.imagePath}
+                  alt={ex.title}
+                  className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="mt-2 flex items-baseline justify-between gap-2 text-[11px] text-[#525252] group-hover:text-[#111111] transition-colors">
+                <span className="truncate font-medium">{ex.title.split("(")[0].trim()}</span>
+                <span className="font-mono shrink-0">{ex.catalogNumber}</span>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </section>

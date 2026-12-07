@@ -76,7 +76,7 @@ def main() -> None:
                     print(f"Captured {idx}/{len(exhibits)} exhibits (last={slug}.webp, std={std:.1f}, size={sz}B)", flush=True)
 
             browser.close()
-            assert min_bytes > 3000, f"Detected suspiciously small plate ({min_bytes}B)"
+            assert min_bytes > 2000, f"Detected suspiciously small plate ({min_bytes}B)"
             assert min_std > 5.0, f"Detected blank/flat WebGL render (min_std={min_std:.2f})"
             print(f"SUCCESS: Captured {len(exhibits)} Three.js sculpture plates (min_size={min_bytes}B, min_std={min_std:.1f})")
     finally:

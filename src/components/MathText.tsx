@@ -24,7 +24,7 @@ export function DisplayEquation({ latex, className = "" }: DisplayEquationProps)
 
   return (
     <div
-      className={`formal-plaque overflow-x-auto text-[14px] sm:text-[15px] text-[#F2F5FA] ${className}`}
+      className={`formal-plaque overflow-x-auto text-[15px] sm:text-[17px] text-[#111111] ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -37,7 +37,6 @@ interface MathProseProps {
 
 export function MathProse({ text, className = "" }: MathProseProps) {
   const parts = useMemo(() => {
-    // Split on display $$...$$, inline $...$, and inline `code`
     const tokens: Array<{ kind: "text" | "math" | "display" | "code"; value: string }> = [];
     const regex = /\$\$([^$]+)\$\$|\$([^$\n]+)\$|`([^`]+)`/g;
     let lastIndex = 0;
@@ -62,7 +61,7 @@ export function MathProse({ text, className = "" }: MathProseProps) {
   }, [text]);
 
   return (
-    <div className={`text-[15px] leading-relaxed text-[#9AA4B4] max-w-[65ch] space-y-2 ${className}`}>
+    <div className={`text-[15px] leading-relaxed text-[#404040] max-w-[62ch] space-y-2 ${className}`}>
       <p>
         {parts.map((tok, i) => {
           if (tok.kind === "text") {
@@ -72,7 +71,7 @@ export function MathProse({ text, className = "" }: MathProseProps) {
             return (
               <code
                 key={i}
-                className="rounded-[2px] border border-white/10 bg-[#151B26] px-1.5 py-0.5 font-mono text-[13px] text-[#E2E8F0]"
+                className="border border-[#111111]/12 bg-[#F3F3F1] px-1.5 py-0.5 font-mono text-[12.5px] text-[#111111]"
               >
                 {tok.value}
               </code>
@@ -87,7 +86,7 @@ export function MathProse({ text, className = "" }: MathProseProps) {
             return (
               <span
                 key={i}
-                className="block my-3 overflow-x-auto"
+                className="block my-3 overflow-x-auto text-[#111111]"
                 dangerouslySetInnerHTML={{ __html: rendered }}
               />
             );
@@ -95,7 +94,7 @@ export function MathProse({ text, className = "" }: MathProseProps) {
           return (
             <span
               key={i}
-              className="mx-0.5 inline-block align-baseline text-[#F2F5FA]"
+              className="mx-0.5 inline-block align-baseline text-[#111111]"
               dangerouslySetInnerHTML={{ __html: rendered }}
             />
           );

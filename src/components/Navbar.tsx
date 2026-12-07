@@ -9,46 +9,33 @@ interface NavbarProps {
 
 export function Navbar({ totalCount, mergedCount, onNavigateHome, onJumpFilter }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-white/8 bg-[#090B0F]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 h-[72px] bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-6 sm:px-10">
         <button
           type="button"
           onClick={onNavigateHome}
-          className="inline-flex items-center gap-3 text-left group"
+          className="font-medium tracking-[0.04em] text-sm uppercase text-[#111111] hover:opacity-70 transition-opacity whitespace-nowrap"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="text-[#3B82F6] shrink-0"
-          >
-            <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M7 16L12 7L17 16H7Z" stroke="#F2F5FA" strokeWidth="1.5" strokeLinejoin="round" />
-          </svg>
-          <span className="font-semibold tracking-tight text-sm sm:text-base text-[#F2F5FA] whitespace-nowrap">
-            Armada Mathematical Museum
-          </span>
+          Armada Museum
         </button>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-[#9AA4B4]">
+        <nav className="flex items-center gap-1 sm:gap-2 rounded-sm bg-[#F2F2F0] px-2 sm:px-3 py-1.5 text-xs text-[#262626]">
           <button
             type="button"
             onClick={() => onJumpFilter("all")}
-            className="hover:text-[#F2F5FA] transition-colors whitespace-nowrap"
+            className="px-2.5 py-1 hover:text-[#111111] transition-colors whitespace-nowrap"
           >
-            Collection ({totalCount})
+            Exhibitions ({totalCount})
           </button>
           <button
             type="button"
             onClick={() => onJumpFilter("merged")}
-            className="hover:text-[#F2F5FA] transition-colors whitespace-nowrap"
+            className="px-2.5 py-1 hover:text-[#111111] transition-colors whitespace-nowrap"
           >
-            Merged ({mergedCount})
+            Merged · {mergedCount}
           </button>
           <a
-            href="#wings-section"
+            href="#gallery-controls"
             onClick={(e) => {
               e.preventDefault();
               onNavigateHome();
@@ -56,21 +43,20 @@ export function Navbar({ totalCount, mergedCount, onNavigateHome, onJumpFilter }
                 document.getElementById("gallery-controls")?.scrollIntoView({ behavior: "smooth" });
               }, 60);
             }}
-            className="hover:text-[#F2F5FA] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-block px-2.5 py-1 hover:text-[#111111] transition-colors whitespace-nowrap"
           >
-            Museum Wings
+            Wings
+          </a>
+          <a
+            href="https://github.com/Vaskrokodile/armada-math-museum"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[#111111] font-medium hover:text-[#D9381E] transition-colors whitespace-nowrap"
+          >
+            <span>Archive Repo</span>
+            <ArrowUpRight size={12} weight="bold" />
           </a>
         </nav>
-
-        <a
-          href="https://github.com/Vaskrokodile/armada-math-museum"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#10141C] px-3.5 py-1.5 text-xs font-medium text-[#F2F5FA] hover:border-[#3B82F6]/60 transition-colors whitespace-nowrap"
-        >
-          <span>Archive Repo</span>
-          <ArrowUpRight size={14} weight="bold" />
-        </a>
       </div>
     </header>
   );

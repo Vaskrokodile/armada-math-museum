@@ -33,7 +33,7 @@ function SnapshotBooth() {
   );
 
   return (
-    <div className="w-[800px] h-[600px] bg-[#0C1018]">
+    <div className="w-[800px] h-[600px] bg-[#F3F3F1]">
       <MuseumCanvas
         exhibit={initialExhibit}
         interactive={false}
@@ -97,6 +97,8 @@ export function App() {
     "WeighingMatrix.weighing_matrix_conjecture.R2.H1",
     "Erdos101.erdos_101.R34.H1",
     "mse-69325",
+    "BergeFulkersonConjecture.berge_fulkerson_conjecture.R1.H2.R1.H1",
+    "AlgebraicNormality.irrational_algebraic_absolutely_normal.R1.H3.R1.H1",
   ];
   const spotlightExhibits = spotlightIds
     .map((id) => EXHIBITS.find((e) => e.id === id))
@@ -125,7 +127,7 @@ export function App() {
   const activeExhibit = activeIdx >= 0 ? EXHIBITS[activeIdx] : null;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#090B0F] text-[#F2F5FA]">
+    <div className="min-h-[100dvh] flex flex-col bg-white text-[#111111]">
       <Navbar
         totalCount={EXHIBITS.length}
         mergedCount={counts.merged}
@@ -178,11 +180,11 @@ export function App() {
         )}
       </div>
 
-      <footer className="border-t border-white/8 bg-[#090B0F] py-8">
-        <div className="mx-auto flex max-w-[1400px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 text-xs text-[#9AA4B4]">
-          <span>Armada Mathematical Museum · 126 Formal Lean 4 Exhibits (Zero sorry)</span>
+      <footer className="border-t border-[#E2E2DF] bg-white py-8">
+        <div className="mx-auto flex max-w-[1400px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 sm:px-10 text-xs text-[#525252]">
+          <span>Armada Museum — 126 Formal Lean 4 Exhibits (Zero sorry)</span>
           <span className="font-mono">
-            {counts.merged} Merged · {counts.open_pr} Open PR · {counts.claimed} Claimed Elsewhere · {counts.unclaimed} Unclaimed
+            {counts.merged} Merged · {counts.open_pr} Open PR · {counts.claimed} Claimed · {counts.unclaimed} Unclaimed
           </span>
         </div>
       </footer>

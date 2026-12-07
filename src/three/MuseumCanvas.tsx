@@ -59,23 +59,25 @@ export function MuseumCanvas({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
+    // Sunlit white-cube gallery studio cyclorama (#F3F3F1)
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0c1018);
-    scene.fog = new THREE.FogExp2(0x0c1018, 0.065);
+    scene.background = new THREE.Color(0xf3f3f1);
+    scene.fog = new THREE.Fog(0xf3f3f1, 10, 24);
+    scene.environmentIntensity = 0.65;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
-    const defaultPos = new THREE.Vector3(2.85, 2.25, 3.35);
-    const defaultTarget = new THREE.Vector3(0, 1.02, 0);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
+    const defaultPos = new THREE.Vector3(2.9, 2.05, 3.35);
+    const defaultTarget = new THREE.Vector3(0, 0.96, 0);
     camera.position.copy(defaultPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -84,7 +86,7 @@ export function MuseumCanvas({
     controls.enablePan = false;
     controls.minDistance = 2.0;
     controls.maxDistance = 7.5;
-    controls.maxPolarAngle = Math.PI * 0.56;
+    controls.maxPolarAngle = Math.PI * 0.52;
     controls.target.copy(defaultTarget);
     controls.update();
 
@@ -94,57 +96,36 @@ export function MuseumCanvas({
       controls.update();
     };
 
-    // 3-light architectural museum gallery rig
-    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.75);
+    // Architectural skylight & 3-point museum studio lighting
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xe2e2dc, 1.2);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfff7ed, 2.4);
-    key.position.set(4.5, 7.5, 4.2);
+    const key = new THREE.DirectionalLight(0xfffcf6, 2.25);
+    key.position.set(4.8, 7.8, 4.4);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 20;
-    key.shadow.camera.left = -3;
-    key.shadow.camera.right = 3;
-    key.shadow.camera.top = 3;
-    key.shadow.camera.bottom = -3;
-    key.shadow.bias = -0.0005;
+    key.shadow.camera.left = -3.2;
+    key.shadow.camera.right = 3.2;
+    key.shadow.camera.top = 3.2;
+    key.shadow.camera.bottom = -3.2;
+    key.shadow.bias = -0.0004;
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x60a5fa, 1.5);
-    rim.position.set(-4.5, 3.2, -3.5);
-    scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xe8eef6, 0.75);
+    fill.position.set(-4.6, 3.6, -3.2);
+    scene.add(fill);
 
-    // Architectural exhibition plinth & floor
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(9, 64),
-      new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.85, metalness: 0.1 })
+    // Seamless shadow-receiving floor over cyclorama backdrop
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(20, 20),
+      new THREE.ShadowMaterial({ opacity: 0.16 })
     );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.16;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const plinth = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.36, 1.44, 0.16, 64),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x131924,
-        metalness: 0.55,
-        roughness: 0.35,
-        clearcoat: 0.45,
-      })
-    );
-    plinth.position.y = -0.08;
-    plinth.receiveShadow = true;
-    scene.add(plinth);
-
-    const plinthTrim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.37, 0.012, 12, 80),
-      new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.75, roughness: 0.25 })
-    );
-    plinthTrim.rotation.x = Math.PI / 2;
-    plinthTrim.position.y = 0.002;
-    scene.add(plinthTrim);
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.06;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
 
     let activeSculpture = buildSculpture(exhibitRef.current, wireframe);
     scene.add(activeSculpture.group);
@@ -155,8 +136,7 @@ export function MuseumCanvas({
         disposeGroup(activeSculpture.group);
         activeSculpture = buildSculpture(target, false);
         scene.add(activeSculpture.group);
-        // Deterministic artistic pose per exhibit for crisp catalog photography
-        const yaw = ((target.sculpture.seed % 100) / 100) * 0.7 - 0.35;
+        const yaw = ((target.sculpture.seed % 100) / 100) * 0.8 - 0.4;
         activeSculpture.group.rotation.y = yaw;
         camera.position.copy(defaultPos);
         controls.target.copy(defaultTarget);
@@ -193,9 +173,7 @@ export function MuseumCanvas({
       renderer.setAnimationLoop(null);
       controls.dispose();
       disposeGroup(activeSculpture.group);
-      disposeGroup(floor);
-      disposeGroup(plinth);
-      disposeGroup(plinthTrim);
+      disposeGroup(shadowFloor);
       envTex.dispose();
       pmrem.dispose();
       renderer.dispose();
@@ -203,11 +181,11 @@ export function MuseumCanvas({
   }, [exhibit.id, wireframe, snapshotMode]);
 
   return (
-    <div className={`relative w-full h-full overflow-hidden rounded-[2px] border border-white/10 bg-[#0C1018] ${className}`}>
+    <div className={`relative w-full h-full overflow-hidden bg-[#F3F3F1] ${className}`}>
       <div ref={hostRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       {interactive && !snapshotMode && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 bg-gradient-to-t from-[#090B0F]/90 via-[#090B0F]/40 to-transparent">
-          <p className="hidden sm:block max-w-md text-xs text-[#9AA4B4] leading-relaxed">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+          <p className="hidden sm:block max-w-md bg-white/85 backdrop-blur-sm px-3 py-1.5 text-xs text-[#525252] border border-[#111111]/10">
             {exhibit.sculpture.caption}
           </p>
           <div className="pointer-events-auto flex items-center gap-1.5 ml-auto">
@@ -215,31 +193,31 @@ export function MuseumCanvas({
               type="button"
               onClick={() => setAutoRotate((v) => !v)}
               aria-label={autoRotate ? "Pause sculpture rotation" : "Resume sculpture rotation"}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#10141C]/90 px-3 py-1.5 text-xs font-medium text-[#F2F5FA] hover:border-[#3B82F6]/60 transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#111111]/15 bg-white/90 px-3 py-1.5 text-xs font-medium text-[#111111] backdrop-blur-sm hover:border-[#111111] transition-colors"
             >
-              {autoRotate ? <Pause size={14} weight="bold" /> : <Play size={14} weight="bold" />}
+              {autoRotate ? <Pause size={13} weight="bold" /> : <Play size={13} weight="bold" />}
               <span>{autoRotate ? "Pause" : "Orbit"}</span>
             </button>
             <button
               type="button"
               onClick={() => setWireframe((v) => !v)}
               aria-label="Toggle wireframe geometry"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium backdrop-blur-sm transition-colors ${
                 wireframe
-                  ? "border-[#3B82F6] bg-[#3B82F6]/20 text-[#F2F5FA]"
-                  : "border-white/15 bg-[#10141C]/90 text-[#F2F5FA] hover:border-[#3B82F6]/60"
+                  ? "border-[#111111] bg-[#111111] text-white"
+                  : "border-[#111111]/15 bg-white/90 text-[#111111] hover:border-[#111111]"
               }`}
             >
-              <Cube size={14} weight="bold" />
+              <Cube size={13} weight="bold" />
               <span>Mesh</span>
             </button>
             <button
               type="button"
               onClick={() => resetCamRef.current?.()}
               aria-label="Reset camera view"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#10141C]/90 px-3 py-1.5 text-xs font-medium text-[#F2F5FA] hover:border-[#3B82F6]/60 transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#111111]/15 bg-white/90 px-3 py-1.5 text-xs font-medium text-[#111111] backdrop-blur-sm hover:border-[#111111] transition-colors"
             >
-              <ArrowsOutSimple size={14} weight="bold" />
+              <ArrowsOutSimple size={13} weight="bold" />
               <span>Reset</span>
             </button>
           </div>
