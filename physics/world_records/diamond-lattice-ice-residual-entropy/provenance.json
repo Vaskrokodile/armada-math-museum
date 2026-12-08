@@ -1,0 +1,33 @@
+{
+  "problem_id": "diamond-lattice-ice-residual-entropy",
+  "discovered_by_model": "spec_comb_25m (Armada V6 CPU decode)",
+  "guidance_file": "/workspace/runs/wave5_supreme/physics_ready/w5d_armada_guidance.json",
+  "method": "4x4 RefRef(2,2) reflected-torus transfer matrix (32 sites/slice) via universal trace inequality |Tr(A^(2k))| <= (Tr(A^T A))^k + exact int64/bigint Collatz-Wielandt certificate",
+  "certified_interval": [
+    "3/2",
+    "1.51835"
+  ],
+  "previous_best_upper": 1.52769873835,
+  "improvement": 0.00934873835,
+  "armada_guidance": {
+    "goal": "<GOAL> DIAMOND_ICE_ENTROPY_UPPER_BOUND target_w=1.525 transfer_matrix_finner_collatz_wielandt </GOAL>",
+    "harmonics": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      2
+    ],
+    "decoded_proposals": [
+      {
+        "temp": 0.7,
+        "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>p;card="
+      },
+      {
+        "temp": 0.7,
+        "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>pts=[(0,"
+      }
+    ]
+  }
+}

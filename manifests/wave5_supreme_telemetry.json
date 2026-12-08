@@ -1,0 +1,246 @@
+{
+  "timestamp": 1796705802,
+  "cycle": 1,
+  "elapsed_min": 21.49,
+  "num_models": 8,
+  "fleet_total_phys_M": 462.26,
+  "fleet_total_static_B": 6.34,
+  "fleet_total_unrolled_B": 30.12,
+  "solved_count": 20,
+  "solved_ids": [
+    "mo-100844",
+    "mo-112419",
+    "mo-130105",
+    "mo-137659",
+    "mo-145263",
+    "mo-202874",
+    "mo-207708",
+    "mo-245013",
+    "mo-267261",
+    "mo-291946",
+    "mo-303008",
+    "mo-335696",
+    "mo-358583",
+    "mo-372469",
+    "mo-379877",
+    "mo-402575",
+    "mo-431996",
+    "mo-437374",
+    "mo-455425",
+    "mo-458321"
+  ],
+  "queue_remaining": [
+    "mo-194409",
+    "mo-332885",
+    "mo-124111",
+    "mo-381382",
+    "mo-338173",
+    "mo-94143",
+    "mo-44918",
+    "mo-435725",
+    "mo-414360",
+    "mo-263432",
+    "mo-232949",
+    "mo-104399",
+    "mo-484782",
+    "mo-179424",
+    "mse-2861089",
+    "mo-456764",
+    "mo-59432",
+    "mo-210144",
+    "mo-345785",
+    "mo-83004",
+    "mo-391404",
+    "mo-403372",
+    "mo-316758",
+    "mo-250892",
+    "mo-72801",
+    "mo-467195",
+    "mo-126852",
+    "mo-279555",
+    "mo-301691",
+    "mo-396048",
+    "mo-44068",
+    "mo-225699",
+    "mo-252390",
+    "mo-346123",
+    "mo-130830",
+    "mo-239175",
+    "mo-254698",
+    "mo-137884",
+    "mo-431405",
+    "mo-213076",
+    "mo-253095",
+    "mo-46039",
+    "mo-154939",
+    "mo-104889",
+    "mo-236806",
+    "mo-67553",
+    "mo-250617",
+    "mo-152588",
+    "mo-141322",
+    "mo-315969",
+    "mo-414796",
+    "mo-162476",
+    "mo-160467",
+    "mse-3385196",
+    "mse-2076778",
+    "mse-1971626",
+    "mse-698138",
+    "mse-69325",
+    "mse-100293",
+    "mse-2084716",
+    "mse-3626640",
+    "mse-2271294",
+    "mse-253518",
+    "mse-4781908",
+    "mse-3145465",
+    "mse-903936",
+    "oeis-a398220"
+  ],
+  "total_candidates_decoded": 896,
+  "total_coach_lessons_applied": 8,
+  "total_rsi_6fmt_steps": 0,
+  "swarm_h1_gap": 0.8314,
+  "mean_decode_tps": 640.8,
+  "peak_slot_tps": 827.2,
+  "vram_allocated_mb": 11292.2,
+  "slots": [
+    {
+      "model": "spec_nt_25m",
+      "tier": "specialist",
+      "active_problem": "mo-452101",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>rev_tri=1;geom_dom=M^(-i);abs_sum=1</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.56,
+      "last_ttt_loss": 1.3249,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>rev_tri=1;geom_dom=M^(-i)=1</ACT>_eg=1;",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        },
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>rev_tri=1;geom_dom=M^(-i)=1</ACT>_eg=1;",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        },
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>rev_tri=1;geom_dom=M^(-i)=1</ACT>_eg=1;",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_alg_25m",
+      "tier": "specialist",
+      "active_problem": "mo-31315",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>box=inf_x,inf_y;sqdiam<=2</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 1.2569,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_grp_25m",
+      "tier": "specialist",
+      "active_problem": "mse-209470",
+      "expected_format": "<ACT><TOOL=ZMOD_FUNC>rad<=z3;z>=2;n<K+6</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 1.0508,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_comb_25m",
+      "tier": "specialist",
+      "active_problem": "mo-361251",
+      "expected_format": "<ACT><TOOL=ZMOD_FUNC>odd_sq=1mod8;4c_mod8=1;discr_mod8=1</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.08,
+      "last_ttt_loss": 3.2377,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=POLY_CHECKpg;n2/3g/2=1;4;4;4/3;4/</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=POLY_CHECK/</ACT><OBS><OK=1><SOLVED=1>negs=1;4/3,</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=POLY_CHECK<ACT>/2simp</ACT>g=1</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_ana_25m",
+      "tier": "specialist",
+      "active_problem": "mo-321862",
+      "expected_format": "<ACT><TOOL=FINITE_SEARCH>euler41;all_prime=40;strict_mono=1</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 1.0695,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_phys_25m",
+      "tier": "specialist",
+      "active_problem": "mo-165108",
+      "expected_format": "<ACT><TOOL=POLY_CHECK>w3=1;cyclo=w2+w+1=0;prod9=F3</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 1.4215,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "flagship_math_150m",
+      "tier": "flagship",
+      "active_problem": "mo-23916",
+      "expected_format": "<ACT><TOOL=ZMOD_FUNC>p=622301;flt=622300;res=151627</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 1.1755,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "flagship_phys_150m",
+      "tier": "flagship",
+      "active_problem": "mse-1697145",
+      "expected_format": "<ACT><TOOL=ZMOD_FUNC>cover=3,5,7,13,19,37,73;per=36</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.44,
+      "last_ttt_loss": 2.5499,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.44,
+          "dsl": "<ACT><TOOL=77,1,7,13,7,737,1,37,1373;per=36</ACT>37,",
+          "obs": "<OBS><ERR=0>hits=1/2</OBS>"
+        },
+        {
+          "reward": 0.44,
+          "dsl": "<ACT><TOOL=7,13,1373;per=36</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=1/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=ZMOD_FUNC>cover=3,7</OBS>j1,737,1</ACT>77er=3,17737,1x",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    }
+  ]
+}

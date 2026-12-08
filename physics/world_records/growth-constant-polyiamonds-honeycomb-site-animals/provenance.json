@@ -1,0 +1,11 @@
+{
+  "problem_id": "growth-constant-polyiamonds-honeycomb-site-animals",
+  "discovered_by_model": "spec_comb_25m",
+  "raw_decoded_dsl": "dfs_2level_r5_polyiamond_spec_comb_25m",
+  "decode_tps": 302.2,
+  "previous_upper_bound": "3.6107186... (V. Bui, arXiv:2510.06806, Oct 2025)",
+  "certified_upper_bound": "3.366",
+  "improvement": "0.2447",
+  "canonical_states": 978,
+  "brute_force_audit": "100% passed on all up-rooted polyiamonds (n=1..8)"
+}

@@ -1,0 +1,70 @@
+{
+  "discovered_by_model": "spec_comb_25m (Armada V6 CPU decode)",
+  "checkpoint": "/workspace/runs/pure_math_sprint/checkpoints/stage_a_fleet.pt",
+  "timestamp": "2026-12-08T02:49:02Z",
+  "targets": {
+    "diamond-lattice-ice-residual-entropy": {
+      "goal": "<GOAL> DIAMOND_ICE_ENTROPY_UPPER_BOUND target_w=1.525 transfer_matrix_finner_collatz_wielandt </GOAL>",
+      "harmonics": [
+        4,
+        6,
+        8,
+        12,
+        16,
+        2
+      ],
+      "decoded_proposals": [
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>p;card="
+        },
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>pts=[(0,"
+        }
+      ]
+    },
+    "polycube-growth-constant-cubic-lattice-animals": {
+      "goal": "<GOAL> POLYCUBE_LAMBDA3_UPPER_BOUND target_l3=9.25 dfs_sibling_blocking_oh_symmetry_supersolution </GOAL>",
+      "harmonics": [
+        6,
+        48,
+        2,
+        3,
+        9,
+        8
+      ],
+      "decoded_proposals": [
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=MOD_OBSTRUCT>mom;sq=["
+        },
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=HANKEL_RANK1>od=0,3;s"
+        }
+      ]
+    },
+    "cubic-lattice-dimer-constant": {
+      "goal": "<GOAL> CUBIC_DIMER_CONSTANT_BOUND target_l3_hi=0.4519 target_l3_lo=0.4415 diagonal_transfer_2lift </GOAL>",
+      "harmonics": [
+        6,
+        4,
+        8,
+        16,
+        2,
+        3
+      ],
+      "decoded_proposals": [
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=MOD_OBSTRUCT>mod=2;ba"
+        },
+        {
+          "temp": 0.7,
+          "raw_decoded_dsl": "<ACT><TOOL=IDENTITY_CHECK>dmmod=1;"
+        }
+      ]
+    }
+  }
+}

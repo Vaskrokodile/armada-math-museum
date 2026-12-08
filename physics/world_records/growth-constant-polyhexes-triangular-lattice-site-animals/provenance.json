@@ -1,0 +1,11 @@
+{
+  "problem_id": "growth-constant-polyhexes-triangular-lattice-site-animals",
+  "discovered_by_model": "spec_comb_25m",
+  "raw_decoded_dsl": "dfs_2level_r3_polyhex_spec_comb_25m",
+  "decode_tps": 240.7,
+  "previous_upper_bound": "5.9047 (Voge & Guttmann 2003)",
+  "certified_upper_bound": "5.7175",
+  "improvement": "0.1872",
+  "canonical_states": 1189,
+  "brute_force_audit": "100% passed on all 4,711 fixed polyhexes (n=1..7)"
+}

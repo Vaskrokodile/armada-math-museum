@@ -1,0 +1,333 @@
+{
+  "timestamp": 1796668172,
+  "cycle": 160,
+  "elapsed_min": 44.19,
+  "solved_count": 42,
+  "solved_ids": [
+    "mo-106892",
+    "mo-120545",
+    "mo-139299",
+    "mo-147042",
+    "mo-158836",
+    "mo-164983",
+    "mo-172405",
+    "mo-175738",
+    "mo-188699",
+    "mo-193485",
+    "mo-194961",
+    "mo-200925",
+    "mo-208147",
+    "mo-220040",
+    "mo-231675",
+    "mo-237041",
+    "mo-250671",
+    "mo-263535",
+    "mo-320464",
+    "mo-322598",
+    "mo-336955",
+    "mo-36738",
+    "mo-380192",
+    "mo-381308",
+    "mo-401078",
+    "mo-403399",
+    "mo-404528",
+    "mo-412023",
+    "mo-417212",
+    "mo-424366",
+    "mo-424665",
+    "mo-432133",
+    "mo-446552",
+    "mo-458806",
+    "mo-48669",
+    "mo-67270",
+    "mo-71234",
+    "mo-76941",
+    "mo-92112",
+    "mse-4157573",
+    "mse-4499061",
+    "mse-4782732"
+  ],
+  "queue_remaining": [
+    "mse-4263930"
+  ],
+  "total_candidates_decoded": 46080,
+  "total_coach_lessons_applied": 42,
+  "swarm_h1_gap": 0.9998,
+  "mean_decode_tps": 1019.2,
+  "vram_allocated_mb": 6361.6,
+  "pretrain_final_ce": {
+    "spec_nt_25m": 1.2789,
+    "spec_alg_25m": 1.1229,
+    "spec_grp_25m": 1.7847,
+    "spec_comb_25m": 1.3542,
+    "flagship_150m": 1.6595
+  },
+  "slots": [
+    {
+      "model": "spec_nt_25m",
+      "tier": "specialist",
+      "active_problem": "mo-2897",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>norm=1;bloch=(1/sqrt3,1/sqrt3,1/sqrt3)</ACT>",
+      "active_cycles": 2,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0021,
+      "last_wsp": {
+        "problem_id": "mo-2897",
+        "domain_tag": "QUAD_SOS",
+        "harmonics": [
+          2,
+          3,
+          6
+        ],
+        "mpo_cores_programmed": 12,
+        "mpo_delta_l2": 0.003487,
+        "kuramoto_layers_programmed": 2,
+        "kuramoto_delta_l2": 1.563693,
+        "sheaf_layers_programmed": 0,
+        "sheaf_delta_l2": 0.0
+      },
+      "last_rl": {
+        "pto_cispo_loss": -0.309,
+        "pto_entropy": 0.4823,
+        "pto_grad_retention": 1.0,
+        "null_sel": 1.0,
+        "null_layers": 0,
+        "grpo_mean_r": 0.0717,
+        "grpo_max_r": 0.2533,
+        "mv_delta_norm": 0.07742,
+        "mv_best_loss": 14.5158,
+        "boltz_weights": [
+          0.2915,
+          0.2305,
+          0.2507,
+          0.2273
+        ]
+      },
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "</ACT>;yi<ACT>ebbi<ACT><ACT><TOOL=y<EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT>ey-d=y-0deo</ACT></ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=y-=xyo;yIDENTITY_CHECK>f->;<ep</ACT></ACT>-IDENTITY_CHECK<EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_alg_25m",
+      "tier": "specialist",
+      "active_problem": "mo-331213",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>diff=phi*p2*u1^2;nonneg=1</ACT>",
+      "active_cycles": 7,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0326,
+      "last_wsp": {
+        "problem_id": "mo-331213",
+        "domain_tag": "QUAD_SOS",
+        "harmonics": [
+          2,
+          3,
+          4
+        ],
+        "mpo_cores_programmed": 12,
+        "mpo_delta_l2": 0.003491,
+        "kuramoto_layers_programmed": 2,
+        "kuramoto_delta_l2": 1.299691,
+        "sheaf_layers_programmed": 0,
+        "sheaf_delta_l2": 0.0
+      },
+      "last_rl": {
+        "pto_cispo_loss": -1.9332,
+        "pto_entropy": 0.3227,
+        "pto_grad_retention": 1.0,
+        "null_sel": 1.0,
+        "null_layers": 0,
+        "grpo_mean_r": 0.2825,
+        "grpo_max_r": 0.545
+      },
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=>dod-1)-1</ACT>>-i_-odod;_|(md=2</ACT>=m--d=</ACT>d",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT>>2p;d_g2z=o=i_-2</ACT>-dd=2odo;;;-</ACT>=2);o_o",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=MOD_OBSTRUCT>mod=2;p_odd=>2|f(p);q=2</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_grp_25m",
+      "tier": "specialist",
+      "active_problem": "mo-447507",
+      "expected_format": "<ACT><TOOL=FINITE_CHECK>mod=7;c1={3};c2={4,6};c0={1,2,5}</ACT>",
+      "active_cycles": 6,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.449,
+      "last_wsp": {
+        "problem_id": "mo-447507",
+        "domain_tag": "FINITE_CHECK",
+        "harmonics": [
+          7,
+          3,
+          2
+        ],
+        "mpo_cores_programmed": 12,
+        "mpo_delta_l2": 0.003491,
+        "kuramoto_layers_programmed": 2,
+        "kuramoto_delta_l2": 6.300762,
+        "sheaf_layers_programmed": 0,
+        "sheaf_delta_l2": 0.0
+      },
+      "last_rl": {
+        "pto_cispo_loss": -1.0482,
+        "pto_entropy": 1.5119,
+        "pto_grad_retention": 0.697,
+        "null_sel": 2.152,
+        "null_layers": 12,
+        "grpo_mean_r": 0.1667,
+        "grpo_max_r": 0.3133
+      },
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "<ACT>=1,>w;sun=bnsono=0;i=1</ACT>=inom</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/4</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT>=0;n=1,3,=i</ACT>=1</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/4</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=GROUP_SEMI>w=0;s*anoo=1</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/4</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_comb_25m",
+      "tier": "specialist",
+      "active_problem": "mo-230490",
+      "expected_format": "<ACT><TOOL=IDENTITY_CHECK>field=1;x!=0;y=a/x</ACT>",
+      "active_cycles": 4,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0121,
+      "last_wsp": {
+        "problem_id": "mo-230490",
+        "domain_tag": "IDENTITY_CHECK",
+        "harmonics": [
+          2,
+          3,
+          5
+        ],
+        "mpo_cores_programmed": 12,
+        "mpo_delta_l2": 0.003532,
+        "kuramoto_layers_programmed": 2,
+        "kuramoto_delta_l2": 1.063318,
+        "sheaf_layers_programmed": 0,
+        "sheaf_delta_l2": 0.0
+      },
+      "last_rl": {
+        "pto_cispo_loss": -0.5721,
+        "pto_entropy": 0.0966,
+        "pto_grad_retention": 0.6816,
+        "null_sel": 1.762,
+        "null_layers": 12,
+        "grpo_mean_r": 0.16,
+        "grpo_max_r": 0.255,
+        "mv_delta_norm": 0.08233,
+        "mv_best_loss": 0.3822,
+        "boltz_weights": [
+          0.2521,
+          0.2486,
+          0.2501,
+          0.2492
+        ]
+      },
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "0o}</ACT><ACT>n<ACT>277</ACT></ACT></ACT>rii,c</ACT><ACT>c</ACT></ACT></ACT></ACT>rro{,o7}</ACT>i,]3",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "0,{,=0n</ACT></ACT>md{02,2c</ACT></ACT>ro6;</ACT>1</ACT>3<ACT></ACT>m7</ACT></ACT>i=ine",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "{}</ACT></ACT><ACT>]=<ACT>c;</ACT><ACT>od=06,=m]<ACT>c</ACT><ACT>7d,0v;</ACT><ACT>{==0<ACT>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "flagship_150m",
+      "tier": "flagship",
+      "active_problem": "mo-412640",
+      "expected_format": "<ACT><TOOL=IDENTITY_CHECK>antideriv=-cos;bound=2/L</ACT>",
+      "active_cycles": 7,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0795,
+      "last_wsp": {
+        "problem_id": "mo-412640",
+        "domain_tag": "IDENTITY_CHECK",
+        "harmonics": [
+          2,
+          3,
+          4
+        ],
+        "mpo_cores_programmed": 15,
+        "mpo_delta_l2": 0.004556,
+        "kuramoto_layers_programmed": 3,
+        "kuramoto_delta_l2": 2.534303,
+        "sheaf_layers_programmed": 0,
+        "sheaf_delta_l2": 0.0
+      },
+      "last_rl": {
+        "pto_cispo_loss": -0.5669,
+        "pto_entropy": 0.567,
+        "pto_grad_retention": 1.0,
+        "null_sel": 1.0,
+        "null_layers": 0,
+        "grpo_mean_r": 0.0569,
+        "grpo_max_r": 0.255
+      },
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "mh4<ACT>anr;-<ACT>;m,2;b)mr;)>>nhh)*hnn)</ACT>-,nn(",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "m<ACT>nmh;hm=4+n;=2;-m[<ACT>ahn,hm)rs(mh<ACT>=((b=",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": ")2))bxmr(m=4h,bm==[m<ACT>,(,>x)<ACT>am-rnm)2,>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gpu-22ad436d",
+  "gpu_type": "rtx_6000_ada",
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "vram_gb": 48,
+  "vcpu_cores": 96,
+  "ram_gb": 1024,
+  "disk_gb": 100,
+  "price_per_hour": 0.69,
+  "ssh_host": "frp.gpu.ai",
+  "ssh_port": 10045,
+  "ssh_user": "root",
+  "key_path": "C:\\Users\\kovax\\.ssh\\gpuai_a100",
+  "alt_key_path": "C:\\Users\\kovax\\.ssh\\machine0__math-factory-key",
+  "terminal_url": "https://gpu-22ad436d-term.apps.gpu.ai"
+}

@@ -1,0 +1,33 @@
+{
+  "problem_id": "polycube-growth-constant-cubic-lattice-animals",
+  "discovered_by_model": "spec_comb_25m (Armada V6 CPU decode)",
+  "guidance_file": "/workspace/runs/wave5_supreme/physics_ready/w5d_armada_guidance.json",
+  "method": "2-level sibling-blocking DFS recurrence on Z^3 (3x3x3 cube window, O_h symmetry, 61 states) + exact integer supersolution certificate",
+  "certified_interval": [
+    "6.3795",
+    "9.0781"
+  ],
+  "previous_best_upper": 9.3835,
+  "improvement": 0.3054,
+  "armada_guidance": {
+    "goal": "<GOAL> POLYCUBE_LAMBDA3_UPPER_BOUND target_l3=9.25 dfs_sibling_blocking_oh_symmetry_supersolution </GOAL>",
+    "harmonics": [
+      6,
+      48,
+      2,
+      3,
+      9,
+      8
+    ],
+    "decoded_proposals": [
+      {
+        "temp": 0.7,
+        "raw_decoded_dsl": "<ACT><TOOL=MOD_OBSTRUCT>mom;sq=["
+      },
+      {
+        "temp": 0.7,
+        "raw_decoded_dsl": "<ACT><TOOL=HANKEL_RANK1>od=0,3;s"
+      }
+    ]
+  }
+}

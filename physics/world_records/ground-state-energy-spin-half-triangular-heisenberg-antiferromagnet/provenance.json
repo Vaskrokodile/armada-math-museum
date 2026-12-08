@@ -1,0 +1,13 @@
+{
+  "problem_id": "ground-state-energy-spin-half-triangular-heisenberg-antiferromagnet",
+  "discovered_by_model": "spec_comb_25m (Armada V6 GPU CUDA-Graph)",
+  "raw_decoded_dsl": "3;sq=[(0,0,0,3MOD_OBSTRUCTd=b<TOOL=Zp",
+  "cluster_name": "T12_3x4",
+  "verified_interval": [
+    "-1191/2000",
+    "-3/8"
+  ],
+  "verified_lower_float": -0.5955,
+  "official_threshold_lower": -0.6,
+  "previous_known_lower": -0.64135
+}

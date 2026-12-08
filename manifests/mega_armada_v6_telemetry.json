@@ -1,0 +1,233 @@
+{
+  "timestamp": 1796682861,
+  "cycle": 20,
+  "elapsed_min": 33.74,
+  "num_models": 8,
+  "fleet_total_phys_M": 462.26,
+  "fleet_total_static_B": 6.34,
+  "fleet_total_unrolled_B": 30.12,
+  "solved_count": 43,
+  "solved_ids": [
+    "mo-107981",
+    "mo-126161",
+    "mo-135078",
+    "mo-138287",
+    "mo-139793",
+    "mo-149397",
+    "mo-182948",
+    "mo-187699",
+    "mo-194855",
+    "mo-206211",
+    "mo-208743",
+    "mo-210278",
+    "mo-214871",
+    "mo-217567",
+    "mo-250339",
+    "mo-255022",
+    "mo-262054",
+    "mo-266008",
+    "mo-270860",
+    "mo-275343",
+    "mo-279602",
+    "mo-280908",
+    "mo-291080",
+    "mo-297439",
+    "mo-307567",
+    "mo-321210",
+    "mo-331213",
+    "mo-333515",
+    "mo-346962",
+    "mo-34968",
+    "mo-356257",
+    "mo-362173",
+    "mo-364141",
+    "mo-421717",
+    "mo-437752",
+    "mo-462876",
+    "mo-4672",
+    "mo-58182",
+    "mse-1542692",
+    "mse-1726236",
+    "mse-4265002",
+    "mse-4655227",
+    "mse-5011086"
+  ],
+  "queue_remaining": [],
+  "total_candidates_decoded": 17920,
+  "total_coach_lessons_applied": 48,
+  "total_rsi_6fmt_steps": 3,
+  "swarm_h1_gap": 0.5895,
+  "mean_decode_tps": 3037.2,
+  "peak_slot_tps": 4103.5,
+  "vram_allocated_mb": 10983.3,
+  "slots": [
+    {
+      "model": "spec_nt_25m",
+      "tier": "specialist",
+      "active_problem": "mo-2897",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>norm=1;xyz2=1/3</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.2136,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_alg_25m",
+      "tier": "specialist",
+      "active_problem": "mo-453827",
+      "expected_format": "<ACT><TOOL=IDENTITY_CHECK>chain=exp;d=-2x/(1-x^2)^2</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0339,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_grp_25m",
+      "tier": "specialist",
+      "active_problem": "mse-4263930",
+      "expected_format": "<ACT><TOOL=QUAD_SOS>a=min;b=max;p=(b-m)*(m-a)</ACT>",
+      "active_cycles": 2,
+      "best_reward": 0.56,
+      "last_ttt_loss": 0.5985,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>a=min;b=max;p=(b-m)</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        },
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>a=min;b=max;p=(b-m)(=BA</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        },
+        {
+          "reward": 0.56,
+          "dsl": "<ACT><TOOL=QUAD_SOS>a=min;b=max;p=(b-m)nnm)</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=2/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_comb_25m",
+      "tier": "specialist",
+      "active_problem": "mo-458564",
+      "expected_format": "<ACT><TOOL=GROUP_SEMI>idem=e^2=e;proj=1</ACT>",
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0214,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_ana_25m",
+      "tier": "specialist",
+      "active_problem": "mo-412640",
+      "expected_format": "<ACT><TOOL=IDENTITY_CHECK>anti=-cos;bd=2/L</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0486,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "nral=l<ACT><TOOL=MAT_SEARCHper=0</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "drulerrdo;gallg;wl=6gll;l<ACT>GROUP_SEMIld</ACT>Srlllefd",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=MAT_SEARCH>e;ord=6;all=1</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_phys_25m",
+      "tier": "specialist",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 2,
+      "best_reward": 1.0,
+      "last_ttt_loss": 0.6785,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=QUAD_SOS>diff=phi*p2*u1^2;nn=1</ACT><EOS>",
+          "obs": "<OBS><OK=1><SOLVED=1>diff=phi*p2*u1^2;nn=1</OBS>"
+        },
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=QUAD_SOS>diff=phi*p2*u1^2;nn=1</ACT><EOS>",
+          "obs": "<OBS><OK=1><SOLVED=1>diff=phi*p2*u1^2;nn=1</OBS>"
+        },
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=QUAD_SOS>diff=phi*p2*u1^2;nn=1</ACT><EOS>",
+          "obs": "<OBS><OK=1><SOLVED=1>diff=phi*p2*u1^2;nn=1</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "flagship_math_150m",
+      "tier": "flagship",
+      "active_problem": "mo-447507",
+      "expected_format": "<ACT><TOOL=FINITE_CHECK>m=7;c1=3;c2=4,6</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.1662,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=IDENTITY_CHECK>b5ie<TOOL=MAT_SEARCH>pa>p/2;l_in,1</ACT><EOS>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=IDENTITY_CHECK>bdezzppab;n_i/5</ACT>am22;n_i/ab_i/5gin",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "<ACT><TOOL=IDENTITY_CHECK>cr_ig=lam2>inz=-i>eiggmb;n5</ACT>gb,2la",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "flagship_phys_150m",
+      "tier": "flagship",
+      "active_problem": "mo-230490",
+      "expected_format": "<ACT><TOOL=IDENTITY_CHECK>fld=1;x!=0;y=a/x</ACT>",
+      "active_cycles": 1,
+      "best_reward": 0.08,
+      "last_ttt_loss": 0.0498,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "e=xsn</ACT>=<ACT>=2a+bev</ACT>ieseic+asa+esasasesab,",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "nacg<ACT><TOOL=FINITE_CHECKtrco</ACT>sa+bin>ac>+oocasfert=1;bac",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.08,
+          "dsl": "na=o<ACT>=,a=21;casn>i>o=xn==2ten</ACT>setota=1",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        }
+      ]
+    }
+  ]
+}

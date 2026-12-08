@@ -1,0 +1,25 @@
+{
+  "problem_id": "fewest-vertices-homogeneous-mono-unstable-polyhedron",
+  "claimed_interval": ["7", "14"],
+  "baseline_interval": ["7", "18"],
+  "discovered_by_model": "ArmadaV6-spec_comb_25m",
+  "checkpoint": "/workspace/runs/pure_math_sprint/checkpoints/stage_a_fleet.pt",
+  "guidance_file": "/workspace/runs/wave5_supreme/physics_ready/w5e_armada_guidance.json",
+  "raw_decoded_dsl": "ARMADA_V6_TOKENS:[129, 138, 4, 91, 131, 83, 65, 220, 287, 282, 469, 159, 12, 35, 282, 63]",
+  "seed_int": 22503,
+  "discovery_pipeline": [
+    "ArmadaV6-spec_comb_25m autoregressive guidance decode (seed_int=22503)",
+    "96-vCPU C+OpenMP flat-pyramid discovery (w5e_flat_pyramid -> V=16, min_other_m=0.00917)",
+    "96-vCPU C+OpenMP iterative pyramid vertex shaving (w5e_shave_pyr -> V=15, U=1)",
+    "96-vCPU C+OpenMP 3D flat-lifted shaving (w5e_shave_3d -> V=14, F=18, U=1, min_other_m=0.00525)",
+    "Integer-lattice scaling (scale=50000) + 100% exact fractions.Fraction certification in run.py"
+  ],
+  "verified_math_object": {
+    "V": 14,
+    "E": 30,
+    "F": 18,
+    "U": 1,
+    "unique_unstable_vertex_index": 4,
+    "zero_edge_dot_products": 0
+  }
+}

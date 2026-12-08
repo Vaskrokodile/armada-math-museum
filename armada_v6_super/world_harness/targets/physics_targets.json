@@ -1,0 +1,507 @@
+{
+  "count": 38,
+  "targets": [
+    {
+      "problem_id": "stabilizer-renyi-entropy-schmidt-rank-seven",
+      "title": "Computational-Basis Optimality of Stabilizer Renyi Entropy at Schmidt Rank Seven",
+      "verify": "lean",
+      "fields": [
+        "Quantum Mechanics",
+        "Quantum Information",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $n_A,n_B\\geq3$ be integers and set $N=n_A+n_B$. Consider the bipartite Hilbert space\n\n$$\\mathcal H_A\\otimes\\mathcal H_B=\\mathbb C^{2^{n_A}}\\otimes\\mathbb C^{2^{n_B}}.$$\n\nLet $\\mu_0\\geq\\mu_1\\geq\\cdots\\geq\\mu_6\\gt0$ be real Schmidt coefficients satisfying\n\n$$\\sum_{j=0}^{6}\\mu_j^2=1.$$\n\nDefine the ordered computational-basis representative\n\n$$|\\psi_{\\mathrm{CB}}\\rangle=\\sum_{j=0}^{6}\\mu_j|j\\rangle_A\\otimes|j\\rangle_B,$$\n\nwhere each computational-basis label is represented in binary on its respective subsystem.\n\nLet $\\mathcal P_N=\\{I,X,Y,Z\\}^{\\otimes N}$ denote the set of phase-free Pauli strings, where $I$ is the two-dimensional identity and $X,Y,Z$ are the standard Pauli matrices.\n\nFor every normalized pure state $|\\psi\\rangle$, define its stabilizer purity by\n\n$$F_2(\\psi)=2^{-N}\\sum_{P\\in\\mathcal P_N}|\\langle\\psi|P|\\psi\\rangle|^4.$$\n\nThe stabilizer Renyi-2 entropy is\n\n$$M_2(\\psi)=-\\log_2 F_2(\\psi).$$\n\nProve or disprove that for every admissible Schmidt spectrum, every pair of subsystem sizes, and all local unitaries\n\n$$U_A\\in U(2^{n_A}),\\qquad U_B\\in U(2^{n_B}),$$\n\nthe following inequality holds:\n\n$$F_2((U_A\\otimes U_B)\\psi_{\\mathrm{CB}})\\leq F_2(\\psi_{\\mathrm{CB}}).$$\n\nEquivale",
+      "verify_note": "A Lean 4 proof must establish the stabilizer purity inequality for every normalized rank-seven Schmidt spectrum and all local unitaries, or certify an explicit counterexample. The formulation uses finite Pauli sums, complex matrices and polynomial inequalities. Numerical optimization, local optimality and results for other magic measures do not resolve the stated conjecture.",
+      "url": "https://lefttosolve.com/physics/p/stabilizer-renyi-entropy-schmidt-rank-seven",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=stabilizer-renyi-entropy-schmidt-rank-seven><VERIFY=lean>"
+    },
+    {
+      "problem_id": "two-ququint-maximal-stabilizer-entropy",
+      "title": "Exact maximum stabilizer Rényi entropy of two ququints",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics"
+      ],
+      "statement_preview": "Let $F=\\mathbb Z/5\\mathbb Z$ and $\\omega=e^{2\\pi i/5}$. A pure state of two five-level systems is a function $\\psi:F^2\\to\\mathbb C$ with $\\sum_{x\\in F^2}|\\psi(x)|^2=1$. For $u,v\\in F^2$, the two-particle Weyl operator $W_{u,v}$ acts on the computational basis by $W_{u,v}|x\\rangle=\\omega^{v\\cdot x}|x+u\\rangle$. The dot product and addition are taken modulo five.\n\nDefine the stabilizer purity\n$$P(\\psi)=\\frac1{25}\\sum_{u,v\\in F^2}\n\\left|\\sum_{x\\in F^2}\\overline{\\psi(x+u)}\\,\\omega^{v\\cdot x}\\psi(x)\\right|^4.$$\nThe order-two stabilizer Rényi entropy is $-\\log P(\\psi)$ with the natural logarithm.\n\nDoes $P(\\psi)\\ge 49/625$ hold for every normalized pure state $\\psi$? Equivalently, is the order-two stabilizer Rényi entropy at most $\\log(625/49)$? A normalized state with strictly smaller purity disproves the bound.",
+      "verify_note": "Check a Lean 4 proof that P is at least 49/625 for every normalized state, or a disproof giving a normalized state with strictly smaller P. Mathlib can express the target with ZMod 5, Complex.exp, Complex.normSq and finite sums.",
+      "url": "https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=two-ququint-maximal-stabilizer-entropy><VERIFY=lean>"
+    },
+    {
+      "problem_id": "exact-two-copy-quantum-cloning-game",
+      "title": "Exact two-copy value of the unrestricted two-player quantum cloning game",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "A referee holds two qubits $R_1,R_2$. Alice holds two qubits $A_1,A_2$ and a private register $E_A$ of arbitrary positive finite dimension. Bob holds two qubits $B_1,B_2$ and a private register $E_B$ of arbitrary positive finite dimension. The initial state $\\rho$ is any positive semidefinite trace-one matrix on these registers.\n\nThe referee sends the same uniformly sampled $x=(x_1,x_2)\\in\\{0,1\\}^2$ to both players. Alice applies a unitary $U_x$ to $A_1A_2E_A$ and Bob applies a unitary $V_x$ to $B_1B_2E_B$ without communicating. Both unitaries can depend on both bits. For $j=1,2$, set $Q_{0,j}=A_j$ and $Q_{1,j}=B_j$. Let $P_x$ project the two pairs $(R_j,Q_{x_j,j})$ onto $\\lvert\\Phi^+\\rangle=(\\lvert 00\\rangle+\\lvert 11\\rangle)/\\sqrt2$ in each pair and act as the identity on the other registers. With $W_x=I_{R_1R_2}\\otimes U_x\\otimes V_x$, the probability of passing both projections is averaged over all four challenges.\n\nDetermine the exact supremum of $\\frac14\\sum_x\\operatorname{Tr}(P_xW_x\\rho W_x^\\dagger)$ over all such finite dimensions, states and response unitaries.",
+      "verify_note": "Formalize the strategy and Bell projectors with finite complex matrices in Mathlib. A complete Lean 4 result must show that the claimed number is the least upper bound of the scores over every finite pair of private-register dimensions, every initial density matrix and every pair of local response families. Attainment is optional.",
+      "url": "https://lefttosolve.com/physics/p/exact-two-copy-quantum-cloning-game",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=exact-two-copy-quantum-cloning-game><VERIFY=lean>"
+    },
+    {
+      "problem_id": "sharp-quantum-bell-setting-bound",
+      "title": "Is the Bell locality setting bound sharp for quantum correlations?",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics"
+      ],
+      "statement_preview": "Let $X,A,B\\ge 2$ be integers and set $K=A^X-X(A-1)$. Alice has settings $x\\in[X]$ and outcomes $a\\in[A]$. Bob has settings $y\\in[K]$ and outcomes $b\\in[B]$, where $[n]=\\{1,\\ldots,n\\}$.\n\nA behavior $p(a,b\\mid x,y)$ is finite-dimensional quantum if there are positive integers $d_A,d_B$, a positive semidefinite trace-one matrix $\\rho$ on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$, and positive semidefinite matrices $M_{a\\mid x}$ and $N_{b\\mid y}$ on the respective local spaces with $\\sum_a M_{a\\mid x}=I_{d_A}$ for each $x$ and $\\sum_b N_{b\\mid y}=I_{d_B}$ for each $y$, such that\n$$p(a,b\\mid x,y)=\\operatorname{Tr}\\!\\left[\\rho(M_{a\\mid x}\\otimes N_{b\\mid y})\\right].$$\n\nFor a nonempty $S\\subseteq[K]$, the restriction to Bob's settings in $S$ is local if there are weights $w_{f,g}\\ge0$ summing to one over all pairs of deterministic response functions $f:[X]\\to[A]$ and $g:S\\to[B]$, such that\n$$p(a,b\\mid x,y)=\\sum_{f,g} w_{f,g}\\,\\mathbf{1}_{f(x)=a}\\,\\mathbf{1}_{g(y)=b}$$\nfor every $x,a,b$ and $y\\in S$.\n\nFor every $X,A,B\\ge 2$, does there exist a finite-dimensional quantum behavior that is nonlocal on $S=[K]$ and local on $S=[K]\\setminus\\{y_0\\}$ for every $y_0\\in[K]$? The local weights may depe",
+      "verify_note": "A Lean 4 proof of the universal existence statement or its negation should use finite complex matrices for the state and measurements and finite sums of real weights for the local models. The dimensions, state and measurements may depend on $X,A,B$. For a negative answer, a proof of nonexistence at one triple is enough. The local model for each deletion uses all Alice settings and all remaining Bob settings together.",
+      "url": "https://lefttosolve.com/physics/p/sharp-quantum-bell-setting-bound",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=sharp-quantum-bell-setting-bound><VERIFY=lean>"
+    },
+    {
+      "problem_id": "minimum-symmetric-qubit-code-three-errors",
+      "title": "Minimum length of a permutation-invariant qubit code correcting three errors",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "Is $37$ the least number $n$ of physical qubits in a fully permutation-invariant code encoding one logical qubit and correcting all errors on at most three qubits?\n\nLet $H_n=(\\mathbb C^2)^{\\otimes n}$ with its computational basis. An admissible code is the span of two orthonormal vectors $c_0,c_1\\in H_n$, each fixed by every permutation of the tensor factors. For every $P=P_1\\otimes\\cdots\\otimes P_n$ with $P_i\\in\\{I,X,Y,Z\\}$ and at most six factors other than $I$, require\n$$\\langle c_a,P c_b\\rangle=\\lambda_P\\delta_{ab}\\qquad(a,b\\in\\{0,1\\})$$\nfor some $\\lambda_P\\in\\mathbb C$. Here $I$ is the identity and the single-qubit Pauli matrices act by $X|b\\rangle=|1-b\\rangle$, $Y|b\\rangle=i(-1)^b|1-b\\rangle$, and $Z|b\\rangle=(-1)^b|b\\rangle$ for $b\\in\\{0,1\\}$. This is the Knill–Laflamme condition for correcting arbitrary errors on up to three qubits.\n\nThe target asks whether an admissible code exists at $n=37$ and whether every admissible code has $n\\ge37$.",
+      "verify_note": "Check a Lean 4 proof or disproof that $37$ is the least $n$ admitting an orthonormal pair of complex vectors with the stated permutation invariance and scalar Pauli compressions. Index the vectors by binary strings and the Pauli operators by strings on four symbols. The quantified codewords have arbitrary complex amplitudes.",
+      "url": "https://lefttosolve.com/physics/p/minimum-symmetric-qubit-code-three-errors",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=minimum-symmetric-qubit-code-three-errors><VERIFY=lean>"
+    },
+    {
+      "problem_id": "two-input-perfect-ququart-advantage",
+      "title": "Perfect ququart advantage with two measurement settings",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "In a prepare-and-measure game Alice receives an input $x$ from a nonempty finite set $X$. Bob receives $y\\in\\{0,1\\}$ and returns an output $b$ from a nonempty finite set $B$. A promise set $P\\subseteq X\\times\\{0,1\\}$ specifies the input pairs to be tested, and each $(x,y)\\in P$ has a nonempty winning set $A_{xy}\\subseteq B$. Alice sends one message to Bob. The players share no entanglement.\n\nA perfect quantum strategy in dimension four consists of a positive semidefinite trace-one matrix $\\rho_x$ on $\\mathbb C^4$ for each $x$, and positive semidefinite matrices $M_{b\\mid y}$ with $\\sum_{b\\in B}M_{b\\mid y}=I_4$ for each $y$. It satisfies $\\operatorname{Tr}(\\rho_x M_{b\\mid y})=0$ whenever $(x,y)\\in P$ and $b\\notin A_{xy}$. A perfect classical strategy with four possible messages consists of functions $f:X\\to\\{1,2,3,4\\}$ and $g:\\{1,2,3,4\\}\\times\\{0,1\\}\\to B$ such that $g(f(x),y)\\in A_{xy}$ for every $(x,y)\\in P$. Allowing shared randomness leaves perfect classical feasibility unchanged.\n\nDoes there exist a game with a perfect dimension-four quantum strategy and no perfect classical strategy with four possible messages?",
+      "verify_note": "Formalize the finite input and output sets, the density matrices and POVMs, and the classical encoding and response functions in Lean 4 with Mathlib. An affirmative answer must verify one game’s exact zero probabilities and exclude all four-message classical strategies for that game. A negative answer must prove that every such game with a perfect dimension-four quantum strategy has a perfect four-message classical strategy.",
+      "url": "https://lefttosolve.com/physics/p/two-input-perfect-ququart-advantage",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=two-input-perfect-ququart-advantage><VERIFY=lean>"
+    },
+    {
+      "problem_id": "rank-four-ppt-white-noise",
+      "title": "White-noise robustness of rank-four three-qubit PPT states",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics"
+      ],
+      "statement_preview": "Let $H=(\\mathbb C^2)^{\\otimes 3}$ with the computational product basis indexed by $i\\in\\{0,1\\}^3$. For a matrix $\\rho$ on $H$ and $r\\in\\{1,2,3\\}$, define its partial transpose on qubit $r$ by $\\rho^{\\Gamma_r}_{i,j}=\\rho_{i[r\\leftarrow j_r],\\,j[r\\leftarrow i_r]}$, where brackets denote replacement of that coordinate. A density matrix is PPT across all three cuts if $\\rho$ and each $\\rho^{\\Gamma_r}$ are Hermitian positive semidefinite and $\\operatorname{Tr}\\rho=1$.\n\nA matrix is fully separable if it is a finite convex combination of projectors $\\lvert a\\otimes b\\otimes c\\rangle\\langle a\\otimes b\\otimes c\\rvert$ with $a,b,c\\in\\mathbb C^2$ unit vectors. For $0\\le\\lambda\\le1$, mix in white noise by forming $(1-\\lambda)\\rho+\\lambda I_8/8$. The least such $\\lambda$ that gives a fully separable state is the white-noise threshold.\n\nFor every PPT density matrix $\\rho$ on $H$ of rank exactly four, is $(1-\\lambda_0)\\rho+\\lambda_0 I_8/8$ fully separable at $\\lambda_0=1-1/\\sqrt{2}$?",
+      "verify_note": "A Lean 4 proof should establish the universal matrix statement or its negation using finite complex matrices, the three coordinate partial transposes, and finite convex combinations of pure three-qubit product projectors. For a negative answer, certify a rank-four PPT density matrix whose mixture at $\\lambda_0$ is outside the set of fully separable states.",
+      "url": "https://lefttosolve.com/physics/p/rank-four-ppt-white-noise",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=rank-four-ppt-white-noise><VERIFY=lean>"
+    },
+    {
+      "problem_id": "flagged-hesse-ququart-projective-simulability",
+      "title": "Is the flagged Hesse POVM the most nonprojective ququart measurement?",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics"
+      ],
+      "statement_preview": "A positive operator-valued measure (POVM) with $N\\ge1$ outcomes on $\\mathbb C^4$ is a family $(E_a)_{a=1}^N$ of positive semidefinite $4\\times4$ matrices with $\\sum_a E_a=I_4$. At visibility $v\\in[0,1]$ its depolarized effects are\n$$D_v(E)_a=v E_a+(1-v)\\frac{\\operatorname{Tr}(E_a)}{4}I_4.$$\n\nA POVM $(M_a)$ is projective-simulable on $\\mathbb C^4$ if there are a positive integer $L$, weights $p_j\\ge0$ with $\\sum_{j=1}^L p_j=1$, and matrices $P_{j,a}$ with $P_{j,a}=P_{j,a}^{\\dagger}=P_{j,a}^2$, $P_{j,a}P_{j,b}=0$ for $a\\ne b$, and $\\sum_a P_{j,a}=I_4$ for each $j$, such that $M_a=\\sum_{j=1}^L p_jP_{j,a}$ for every $a$. Zero projectors are allowed. Deterministic relabeling can be absorbed into the $P_{j,a}$, and random relabeling can be included in the mixture.\n\nDefine the ten-outcome flagged Hesse POVM $F$ using the standard basis $e_0,e_1,e_2,e_3$ of $\\mathbb C^4$. Put $\\omega=(-1+i\\sqrt{3})/2$ and $z_{r,k}=e_{(r+1)\\bmod 3}-\\omega^k e_{(r+2)\\bmod 3}$ for $r,k\\in\\{0,1,2\\}$. Its nine Hesse effects are $z_{r,k}z_{r,k}^{\\dagger}/6$ and its tenth effect is $e_3e_3^{\\dagger}$.\n\nIf $D_v(F)$ is projective-simulable for some $v\\in[0,1]$, must $D_v(E)$ be projective-simulable for every finite",
+      "verify_note": "A reviewed Lean 4 statement can define the effects and the projective mixtures using Mathlib's complex matrices, trace and positive semidefiniteness. A kernel-checked proof of the implication or of its negation settles the question.",
+      "url": "https://lefttosolve.com/physics/p/flagged-hesse-ququart-projective-simulability",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=flagged-hesse-ququart-projective-simulability><VERIFY=lean>"
+    },
+    {
+      "problem_id": "optimal-qutrit-projective-simulability",
+      "title": "Optimal Projective-Simulability Threshold for Qutrit Measurements",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $N\\geq1$ be an arbitrary integer and let $\\mathbf E=(E_1,\\ldots,E_N)$ be a positive operator-valued measure (POVM) on $\\mathbb C^3$. Thus $E_a$ are positive semidefinite complex $3\\times3$ matrices satisfying $\\sum_{a=1}^N E_a=I_3$.\n\nDefine the exact visibility constant\n\n$$c=\\frac{1+4\\cos(\\pi/9)}{6}.$$\n\nProve or disprove that every such POVM becomes projective-simulable at visibility $c$.\n\nExplicitly, prove that for every such POVM there exist a positive integer $L$, real weights $p_1,\\ldots,p_L\\geq0$ with $\\sum_{\\lambda=1}^L p_\\lambda=1$, and matrices $P_{a,\\lambda}$ such that\n\n$$P_{a,\\lambda}=P_{a,\\lambda}^{\\dagger}=P_{a,\\lambda}^2,$$\n\n$$P_{a,\\lambda}P_{b,\\lambda}=0\\quad(a\\neq b),$$\n\n$$\\sum_{a=1}^N P_{a,\\lambda}=I_3,$$\n\nand for every outcome $a$,\n\n$$cE_a+(1-c)\\frac{\\operatorname{Tr}(E_a)}{3}I_3=\\sum_{\\lambda=1}^L p_\\lambda P_{a,\\lambda}.$$\n\nZero projectors are permitted. All projective measurements act on the original three-dimensional Hilbert space, without additional quantum dimensions.\n\nThis is the universal lower-bound part of the conjectured optimality of the Hesse SIC-POVM among all qutrit POVMs, including noncovariant measurements.",
+      "verify_note": "The problem is an exact finite-dimensional mathematical assertion involving Hermitian matrices, positive semidefiniteness, orthogonal projections, convex combinations and an explicitly defined real constant. A faithful Lean 4 proof of the universal assertion, or a formally verified counterexample, would settle the stated problem. Numerical simulations, floating-point optimization and proofs restricted to Weyl–Heisenberg covariant measurements do not establish the general conjecture.",
+      "url": "https://lefttosolve.com/physics/p/optimal-qutrit-projective-simulability",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=optimal-qutrit-projective-simulability><VERIFY=lean>"
+    },
+    {
+      "problem_id": "three-qubit-magic-purity-threshold",
+      "title": "Sharp Purity Threshold for Three-Qubit Stabilizer States",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $\\mathcal H=(\\mathbb C^2)^{\\otimes3}\\cong\\mathbb C^8$.\n\nLet $\\mathcal S_3$ denote the finite set of rank-one projectors onto pure three-qubit stabilizer states. A pure stabilizer state is the unique simultaneous $+1$ eigenstate of three independent commuting Hermitian Pauli operators, whose generated group does not contain $-I$.\n\nDefine the stabilizer polytope by\n\n$$\\mathrm{STAB}_3=\\operatorname{conv}(\\mathcal S_3).$$\n\nProve or disprove that every density matrix $\\rho\\in M_8(\\mathbb C)$ satisfying\n\n$$\\rho=\\rho^\\dagger,\\qquad \\rho\\succeq0,\\qquad \\operatorname{Tr}(\\rho)=1,$$\n\nand\n\n$$\\operatorname{Tr}(\\rho^2)\\leq\\frac{2}{15}$$\n\nbelongs to $\\mathrm{STAB}_3$.\n\nExplicitly, prove the existence of nonnegative real coefficients $p_S$, indexed by $S\\in\\mathcal S_3$, such that\n\n$$\\sum_{S\\in\\mathcal S_3}p_S=1,\\qquad \\rho=\\sum_{S\\in\\mathcal S_3}p_SS.$$\n\nEquivalently, determine whether the Hilbert-Schmidt inradius of the three-qubit stabilizer polytope, centered at $I_8/8$, equals\n\n$$r_3=\\frac{1}{\\sqrt{120}}.$$\n\nThis is the three-qubit case of Conjecture 1 in Liu, Haug, Ye, Liu and Roth, arXiv:2512.16777. The matching upper bound follows from their Theorem 5.",
+      "verify_note": "This problem is an exact finite-dimensional mathematical assertion concerning complex matrices, positive semidefiniteness, Pauli operators, finite convex combinations and a rational purity threshold. A faithful Lean 4 proof of the universal statement, or a formally verified counterexample outside the stabilizer polytope satisfying the purity bound, would resolve the specified three-qubit case. Certified facet inequalities and exact rational or algebraic certificates may be used within the formal proof. Numerical evidence or a strictly weaker purity bound alone does not settle the problem.",
+      "url": "https://lefttosolve.com/physics/p/three-qubit-magic-purity-threshold",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=three-qubit-magic-purity-threshold><VERIFY=lean>"
+    },
+    {
+      "problem_id": "golay-logical-zero-five-cnot-layers",
+      "title": "Can five layers prepare the Golay logical zero with at most 44 CNOTs?",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "Can a circuit on exactly 23 qubits prepare the logical zero of the $[[23,1,7]]$ quantum Golay code with at most $44$ CNOTs in at most five two-qubit layers?\n\nUse the cyclic binary Golay code $C\\subseteq\\mathbb{F}_2^{23}$ spanned by the coefficient vectors of $x^jg(x)$ for $0\\le j\\le11$, with $g(x)=1+x^2+x^4+x^5+x^6+x^{10}+x^{11}$. Coordinates are ordered from $x^0$ to $x^{22}$. Let $C^\\perp$ be the dual under the binary dot product. The target is $|0_G\\rangle=2^{-11/2}\\sum_{c\\in C^\\perp}|c\\rangle$.\n\nStart in $|0\\rangle^{\\otimes23}$. A two-qubit layer is a set of CNOTs on pairwise disjoint pairs of distinct wires, with either direction and arbitrary connectivity. Arbitrary single-qubit Clifford gates (generated by $H$ and $S=\\mathrm{diag}(1,i)$ up to phase) may be applied before, between and after the layers. There are no auxiliary qubits, measurements or postselection. Require exact equality with $|0_G\\rangle$ up to global phase in the specified wire order.",
+      "verify_note": "Check a Lean 4 proof or disproof of the stated circuit existence claim. Encode the layers as lists of disjoint ordered wire pairs, with lists of H and S gates between them. Define the target amplitudes by binary dot products against the 12 shifts of g. Require equality up to a unit-modulus scalar. A negative result must cover every circuit in the stated model.",
+      "url": "https://lefttosolve.com/physics/p/golay-logical-zero-five-cnot-layers",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=golay-logical-zero-five-cnot-layers><VERIFY=lean>"
+    },
+    {
+      "problem_id": "random-cluster-connectivity-positive-correlation",
+      "title": "Are two connectivity events positively correlated in the random-cluster model below one?",
+      "verify": "lean",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $G=(V,E)$ be a finite simple undirected graph, let $0\\lt q\\lt 1$, and assign each edge $e$ a positive real activity $z_e$. For $A\\subseteq E$, let $k(A)$ count the components of $(V,A)$, including isolated vertices. Define $w(A)=q^{k(A)}\\prod_{e\\in A}z_e$.\n\nFor an event $B\\subseteq 2^E$, write $Z(B)=\\sum_{A\\in B}w(A)$ and $Z=Z(2^E)$. Given four distinct vertices $a,b,c,d\\in V$, let $B_{ab}$ consist of the edge sets $A$ in which $a$ and $b$ are connected by a path. Define $B_{cd}$ in the same way.\n\nDoes $Z(B_{ab}\\cap B_{cd})Z\\ge Z(B_{ab})Z(B_{cd})$ hold for every such choice of graph, activities, $q$ and vertices?",
+      "verify_note": "Use Lean 4 with the pinned Mathlib. Sum over the finite powerset of the edge set. Compute each component count as the number of distinct connected-component classes of the spanning subgraph. Check a proof of the inequality or a strict reverse inequality for an explicit admissible graph, parameter and activities.",
+      "url": "https://lefttosolve.com/physics/p/random-cluster-connectivity-positive-correlation",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=random-cluster-connectivity-positive-correlation><VERIFY=lean>"
+    },
+    {
+      "problem_id": "pythagorean-three-body-problem-escape-proof",
+      "title": "Burrau's Pythagorean three-body problem: prove that the lightest body escapes",
+      "verify": "certified",
+      "fields": [
+        "Classical Mechanics",
+        "Nonlinear Dynamics & Chaos",
+        "Astrophysics"
+      ],
+      "statement_preview": "Consider the planar Newtonian three-body problem with $G=1$,\n$$m_i\\ddot q_i=\\sum_{j\\ne i}\\frac{m_im_j\\,(q_j-q_i)}{|q_j-q_i|^3},\\qquad q_i\\in\\mathbb R^2,$$\nwith masses $m_1=3$, $m_2=4$, $m_3=5$, initial positions $q_1(0)=(1,3)$, $q_2(0)=(-2,-1)$, $q_3(0)=(1,-1)$ and zero initial velocities. The bodies start at rest at the vertices of a right triangle with sides $3,4,5$, each mass opposite the side of the same length (Burrau 1913). The centre of mass is at the origin, the angular momentum is $0$ and the energy is $E=-769/60$.\n\nSzebehely and Peters (1967) integrated this orbit numerically, with regularisation of close binary encounters. They found a long chaotic interplay, including a very close approach of the masses $4$ and $5$, ending with the lightest body (mass $3$) ejected for ever while the masses $4$ and $5$ form a permanent binary. Our own double-precision runs agree: the closest $4$-$5$ approach is about $4\\times10^{-4}$ near $t\\approx15.8$, and the final ejection happens near $t\\approx60$.\n\n**Question.** Prove (or disprove) that the solution is collision-free for all $t\\ge0$, that the distance from $q_1$ to the centre of mass of bodies $2$ and $3$ tends to infinity, and tha",
+      "verify_note": "run.py re-runs, in the sandbox in about 30 minutes, a validated integration (interval or Taylor-model arithmetic in high precision, Levi-Civita regularisation of close approaches) from the exact initial data to a time T, then checks at T a sufficient escape condition whose proof is in README.md, read by reviewers. Progress: a validated enclosure of the orbit up to T >= 30, past the close 4-5 approach near t = 15.8.",
+      "url": "https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=pythagorean-three-body-problem-escape-proof><VERIFY=certified>"
+    },
+    {
+      "problem_id": "three-ququart-genuinely-unextendible-product-basis",
+      "title": "Can 24 product states form a genuinely unextendible basis for three ququarts?",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information",
+        "Quantum Mechanics"
+      ],
+      "statement_preview": "Let $A=B=C=\\mathbb C^4$ with the standard Hermitian inner product and let $H=A\\otimes B\\otimes C$ have the induced product inner product. Does $H$ contain 24 pairwise orthogonal nonzero vectors $a_i\\otimes b_i\\otimes c_i$ whose common orthogonal complement contains no nonzero vector that is product across any of the cuts $A|BC$, $B|CA$, or $C|AB$?\n\nFor each cut $X|YZ$, require that for every nonzero $u\\in X$ and every nonzero $w\\in Y\\otimes Z$, there is an index $i$ with $\\langle u,x_i\\rangle\\langle w,y_i\\otimes z_i\\rangle\\ne 0$, where $(x_i,y_i,z_i)$ is the corresponding cyclic permutation of $(a_i,b_i,c_i)$. The vector $w$ ranges over the entire joint space, including entangled vectors. A family with this property is called a genuinely unextendible product basis. The target is an existence proof for 24 vectors or a proof that every such 24-vector orthogonal product family has an extension across at least one cut.",
+      "verify_note": "A Lean 4 proof can index the local factors by $\\mathrm{Fin}\\,4$ and the two-party vectors by $\\mathrm{Fin}\\,4\\times\\mathrm{Fin}\\,4$. Use finite complex inner products for mutual orthogonality and for the universal nonzero-vector test on all three cuts. An affirmative result certifies existence at size 24. A negative result rules out size 24.",
+      "url": "https://lefttosolve.com/physics/p/three-ququart-genuinely-unextendible-product-basis",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=three-ququart-genuinely-unextendible-product-basis><VERIFY=lean>"
+    },
+    {
+      "problem_id": "standard-map-no-invariant-circles-above-greene-threshold",
+      "title": "Chirikov standard map: are there rotational invariant circles for parameters between 0.9718 and 63/64?",
+      "verify": "certified",
+      "fields": [
+        "Nonlinear Dynamics & Chaos",
+        "Classical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "The Chirikov–Taylor standard map with parameter $K \\ge 0$ is the area-preserving twist map of the cylinder $\\mathbb{T} \\times \\mathbb{R}$, $\\mathbb{T} = \\mathbb{R}/2\\pi\\mathbb{Z}$,\n$$T_K(\\theta, p) = (\\theta + p', \\; p'), \\qquad p' = p + K \\sin\\theta .$$\nA *rotational invariant circle* (RIC) is a homotopically non-trivial simple closed curve in $\\mathbb{T} \\times \\mathbb{R}$ (winding once around the cylinder) that is invariant under $T_K$; by Birkhoff's theorem it is the graph of a Lipschitz function $p = f(\\theta)$. Let\n$$K^* = \\sup\\{K \\ge 0 : T_K \\text{ has a rotational invariant circle}\\}.$$\nKAM theory gives $K^* \\gt 0$, and RICs act as barriers to transport in momentum, so $K^*$ is the onset of global (unbounded) chaotic diffusion.\n\nKnown rigorous results: MacKay and Percival (1985, computer-assisted converse KAM) proved that $T_K$ has no RIC for any $K \\ge 63/64 = 0.984375$. Jungreis (1991, computer-assisted) proved there is no RIC at several isolated parameter values, including $K = 0.9718$. Figueras, Haro and Luque (2017, computer-assisted KAM) proved that the RIC with golden-mean rotation number exists up to $K = 0.9716$. Hence $0.9716 \\le K^* \\le 63/64$. Let $K_G$ be the s",
+      "verify_note": "An upper endpoint b is certified by a converse-KAM program (cone-crossing or orbit criteria in interval arithmetic) that excludes RICs for every K in [b, 63/64], covering the whole parameter range, not sample values; it is re-run in the sandbox and read by reviewers. A lower endpoint above 0.9716 needs a computer-assisted KAM proof of an RIC. Only the endpoint the program computes is certified; the other is the published bound.",
+      "url": "https://lefttosolve.com/physics/p/standard-map-no-invariant-circles-above-greene-threshold",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=standard-map-no-invariant-circles-above-greene-threshold><VERIFY=certified>"
+    },
+    {
+      "problem_id": "cubic-lattice-saw-connective-constant",
+      "title": "Connective constant of self-avoiding walks on the simple cubic lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $c_n$ be the number of $n$-step self-avoiding walks on the simple cubic lattice $\\mathbb Z^3$ (nearest-neighbour edges) that start at the origin, that is, sequences of distinct vertices $\\omega_0=0,\\omega_1,\\dots,\\omega_n$ with $\\|\\omega_{i+1}-\\omega_i\\|_1=1$ for every $i$. Walks are counted with their direction, not up to symmetry: $c_1=6$, $c_2=30$, $c_3=150$, $c_4=726$. Because $c_{m+n}\\le c_m c_n$, the limit\n\n$$\\mu_3=\\lim_{n\\to\\infty} c_n^{1/n}=\\inf_{n\\ge1} c_n^{1/n}$$\n\nexists (Hammersley and Morton, 1954), and $3\\le\\mu_3\\le5$ trivially. It is the connective constant of $\\mathbb Z^3$: the exponential growth rate of the number of conformations of a linear polymer in a good solvent on the cubic lattice, and $1/\\mu_3$ is the critical fugacity of the self-avoiding walk generating function.\n\n**Question.** Determine $\\mu_3$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\mu_3$ lies in an interval $[a,b]$ with rational endpoints, where progress means $a$ above, or $b$ below, every bound listed under why it is open.",
+      "verify_note": "run.py prints an interval proved to contain $\\mu_3$, e.g. an upper bound from a finite-memory walk automaton or Alm's transfer matrix, or a lower bound from bridges or loop erasure, in exact integer or interval arithmetic, with the error analysis in README.md. Progress: lower end above 4.572140 or upper end below 4.7387. The sandbox (10 min, 1 core, 2 GB) may not reach the record memory depths. The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/cubic-lattice-saw-connective-constant",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=cubic-lattice-saw-connective-constant><VERIFY=certified>"
+    },
+    {
+      "problem_id": "cubic-lattice-ising-critical-point",
+      "title": "Critical point of the nearest-neighbour Ising model on the simple cubic lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $\\Lambda\\subset\\mathbb Z^3$ be finite and let $E(\\Lambda)$ be its set of nearest-neighbour bonds $\\{x,y\\}$, each bond counted once. For a dimensionless coupling $K=J/(k_BT)\\gt 0$ and spins $\\sigma_x\\in\\{-1,+1\\}$, the Ising measure on $\\Lambda$ with plus boundary condition in zero field is\n\n$$\\mu^+_{\\Lambda,K}(\\sigma)\\propto\\exp\\Big(K\\sum_{\\{x,y\\}\\in E(\\Lambda)}\\sigma_x\\sigma_y+K\\sum_{x\\in\\Lambda,\\ y\\notin\\Lambda,\\ |x-y|=1}\\sigma_x\\Big).$$\n\nWith $B_R=\\{-R,\\dots,R\\}^3$, the spontaneous magnetization is $m^+(K)=\\lim_{R\\to\\infty}\\langle\\sigma_0\\rangle^+_{B_R,K}$ (the limit exists and is nondecreasing in $K$ by the Griffiths inequalities), and the critical point is\n\n$$K_c=\\inf\\{K\\gt 0:\\ m^+(K)\\gt 0\\}.$$\n\nEquivalently $K_c=\\beta_cJ$ is the critical inverse temperature in units of the coupling $J$ (Hamiltonian $-J\\sum\\sigma_x\\sigma_y$ over bonds counted once). By sharpness of the phase transition it is also the threshold between finite and infinite zero-field susceptibility.\n\n**Question.** Determine $K_c$. A complete answer is its exact value with a proof. Since no closed form is known, the checkable form of the question is a rigorous enclosure: a proof that $K_c$ lies in an interval ",
+      "verify_note": "run.py prints a rational interval proved to contain $K_c$, with the proof in README.md: e.g. Fisher's $\\tanh K_c\\ge1/\\mu$ with a certified upper bound on $\\mu$, or the infrared bound $K_c\\le W/6$ with a rigorous enclosure of Watson's integral $W$. Progress: lower end above 0.2164203058 or upper end below 0.2293910295. Qiu's certificates used C++ and GMP; matching them may not fit the sandbox (Python, NumPy, mpmath, 10 min, 1 core, 2 GB). The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/cubic-lattice-ising-critical-point",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=cubic-lattice-ising-critical-point><VERIFY=certified>"
+    },
+    {
+      "problem_id": "oriented-bond-percolation-threshold-square-lattice",
+      "title": "Critical probability of oriented bond percolation on the square lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Direct every edge of the square lattice $\\mathbb{Z}^2$ upwards or rightwards: the directed edges are $(x,y)\\to(x+1,y)$ and $(x,y)\\to(x,y+1)$. (Rotated by $45^\\circ$, this is the $(1+1)$-dimensional diagonal square lattice of directed percolation: vertices $(x,t)$ with $x+t$ even and edges $(x,t)\\to(x\\pm 1,t+1)$.) Declare each directed edge open independently with probability $p\\in[0,1]$. Let $\\theta(p)$ be the probability that the origin is joined by open directed paths to infinitely many vertices, and let\n\n$$p_c=\\inf\\{p\\in[0,1] : \\theta(p)\\gt 0\\}$$\n\nbe the critical probability of two-dimensional oriented bond percolation (a dimensionless number).\n\n**Question.** Determine $p_c$. No exact value has been proved: the sources cited below give only rigorous bounds and numerical estimates. This entry asks for rigorous enclosures $a\\le p_c\\le b$ with exact rational endpoints, and in particular for enclosures narrower than the published ones:\n\n- lower bounds: $p_c\\ge 0.6298$ (Dhar 1982, as cited by Dvořák, Mond and Souza), $p_c\\ge 0.63328$ (Belitsky and Ritchie, J. Stat. Phys. 122 (2006) 279-302), $p_c\\ge 0.636893$ (Couronné, arXiv:2308.11259, 2023, a preprint);\n- upper bounds: $p_c\\le 0.6",
+      "verify_note": "Submit run.py printing an enclosure [lo, hi] of $p_c$ with exact rational endpoints, and a README stating the finite criterion used (a theorem of a cited peer-reviewed paper, or a complete proof in the README) and the program's error analysis. Accepted means: the run reproduced inside the claim and a reviewer read that the program evaluates that criterion rigorously. It certifies a bound on $p_c$, never its exact value.",
+      "url": "https://lefttosolve.com/physics/p/oriented-bond-percolation-threshold-square-lattice",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=oriented-bond-percolation-threshold-square-lattice><VERIFY=certified>"
+    },
+    {
+      "problem_id": "classical-henon-map-attracting-periodic-orbit",
+      "title": "Does the classical Hénon map (a = 1.4, b = 0.3) have an attracting periodic orbit in its trapping region?",
+      "verify": "certified",
+      "fields": [
+        "Nonlinear Dynamics & Chaos",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $H(x,y) = (1 + y - a x^2,\\; b x)$ be the Hénon map with Hénon's classical parameters $a = 7/5$, $b = 3/10$ (Hénon 1976). It is a diffeomorphism of $\\mathbb{R}^2$ with constant Jacobian determinant $-b$, so it contracts area. Let $Q$ be Hénon's trapping quadrilateral, the closed convex quadrilateral with vertices $(-1.33, 0.42)$, $(1.32, 0.133)$, $(1.245, -0.14)$, $(-1.06, -0.5)$; it satisfies $H(Q) \\subset Q$, and every numerically computed orbit started in $Q$ appears to fill out the familiar Hénon attractor.\n\nA periodic orbit $\\{z, H(z), \\dots, H^{p-1}(z)\\}$ of least period $p$ is *attracting* (a sink) if the spectral radius of the derivative $DH^p(z)$ is strictly less than $1$. Because $|\\det DH^p| = 0.3^p < 1$, a periodic orbit is a sink exactly when both eigenvalues of $DH^p(z)$ have modulus below $1$.\n\n**Question.** Does $Q$ contain an attracting periodic orbit of $H$? Equivalently, determine\n$$p^* = \\min\\{p \\ge 1 : Q \\text{ contains an attracting periodic orbit of } H \\text{ of least period } p\\},$$\nwith $p^* = \\infty$ if there is none.\n\nGalias and Tucker (2014) state as a conjecture that for the classical parameter values the Hénon attractor is a periodic sink, while al",
+      "verify_note": "A sink is certified by an interval-arithmetic program (Krawczyk or interval Newton test on the periodic-orbit equations, plus a rigorous bound below 1 on the spectral radius of DH^p over the enclosure), re-run in the sandbox. An upper end u = 1/(N+1) needs a rigorous exhaustive enclosure of every orbit of period ≤ N in Q. Progress: a certified sink, or such an exclusion with N ≥ 32. It does not decide whether a sink of larger period exists.",
+      "url": "https://lefttosolve.com/physics/p/classical-henon-map-attracting-periodic-orbit",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=classical-henon-map-attracting-periodic-orbit><VERIFY=certified>"
+    },
+    {
+      "problem_id": "bb84-one-way-error-threshold",
+      "title": "Error threshold of BB84 quantum key distribution with one-way post-processing",
+      "verify": "certified",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "In the BB84 protocol with symmetric errors, Alice and Bob obtain raw key bits $X_i, Y_i$ (measured in the $Z$ basis) whose bit-error rate is $p$, and the error rate observed in the conjugate basis is also $p$. By the symmetrization and de Finetti reduction of Renner, Gisin and Kraus (2005), the asymptotic key rate against general attacks equals the worst case over two-qubit Bell-diagonal states $\\rho_q$ with Pauli weights $q = (q_I, q_X, q_Y, q_Z)$ satisfying $q_X + q_Y = p$ and $q_Z + q_Y = p$; Eve holds a purification $E$ of $\\rho_q^{\\otimes n}$.\n\nFor one-way (Alice to Bob) public communication, the secret-key rate of $\\rho_q$ is\n$$r(q) = \\lim_{n\\to\\infty} \\frac{1}{n} \\sup_{V,U} \\bigl[ H(V \\mid U E^n) - H(V \\mid U Y^n) \\bigr],$$\nwhere Alice computes, from $X^n$ by a classical channel, a key variable $V$ and a public message $U$ (this covers noisy preprocessing and the information-reconciliation code), and entropies are von Neumann entropies of the resulting classical-quantum state. Let $r(p) = \\inf_q r(q)$ over the admissible $q$, and define the one-way threshold\n$$p^* = \\sup\\{p \\in [0, 1/2] : r(p) \\gt 0\\}.$$\n\n**Problem.** Determine $p^*$. Known: Shor and Preskill (2000) give $p^",
+      "verify_note": "A lower end ℓ is certified by a program that evaluates, in interval arithmetic, a lower bound on r(q) for an explicit preprocessing and code and proves it positive at p = ℓ for every admissible q (a one-parameter family), re-run in the sandbox. An upper end u needs an explicit attack, such as a symmetric extension, valid for all p ≥ u, checked in exact arithmetic. Progress: lower end above 0.13011 (largest checker-certified value, 5 Dec 2026; above (2 − √3)/2 ≈ 0.1339746 it beats every claim) or upper end below (2 − √2)/4.",
+      "url": "https://lefttosolve.com/physics/p/bb84-one-way-error-threshold",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=bb84-one-way-error-threshold><VERIFY=certified>"
+    },
+    {
+      "problem_id": "fewest-faces-homogeneous-mono-monostatic-polyhedron",
+      "title": "Fewest faces of a homogeneous mono-monostatic polyhedron",
+      "verify": "certified",
+      "fields": [
+        "Classical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $P\\subset\\mathbb R^3$ be a convex polyhedron with nonempty interior, made of homogeneous material, and let $G$ be its centroid (centre of mass of the uniform solid). Resting on a horizontal plane under gravity, $P$ has three kinds of equilibria:\n- a face $f$ is *stable* if the orthogonal projection of $G$ onto the plane of $f$ lies in the relative interior of $f$;\n- a vertex $v$ is *unstable* if $v-G$ lies in the interior of the normal cone of $P$ at $v$, i.e. $\\langle v-G,\\,w-v\\rangle\\lt 0$ for every other vertex $w$;\n- an edge $e$ is a *saddle* if the orthogonal projection $p$ of $G$ onto the line of $e$ lies in the relative interior of $e$ and $p-G$ lies in the relative interior of the normal cone of $P$ at $e$.\n\n$P$ is *nondegenerate* if no projection of $G$ onto the plane of a face (resp. the line of an edge) lies on the relative boundary of that face (resp. edge), and no $v-G$ lies on the boundary of the normal cone at a vertex $v$. A nondegenerate $P$ is *mono-monostatic* if it has exactly one stable face and exactly one unstable vertex (it then has no saddle, by the Poincaré–Hopf relation $S-H+U=2$). Let $F^{\\ast}$ be the least number of faces of a homogeneous mono-mono",
+      "verify_note": "An upper end b is certified by a program that reads an explicit polyhedron with rational vertex coordinates and checks in exact rational arithmetic that it is convex with b faces, computes its centroid exactly, and confirms exactly one stable face, one unstable vertex, no saddle and nondegeneracy. A lower end a above 6 needs a program checking exact or rational SDP infeasibility certificates for all combinatorial types with fewer faces; reviewers read it.",
+      "url": "https://lefttosolve.com/physics/p/fewest-faces-homogeneous-mono-monostatic-polyhedron",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=fewest-faces-homogeneous-mono-monostatic-polyhedron><VERIFY=certified>"
+    },
+    {
+      "problem_id": "fewest-faces-homogeneous-monostable-polyhedron",
+      "title": "Fewest faces of a homogeneous monostable polyhedron (Conway and Guy)",
+      "verify": "certified",
+      "fields": [
+        "Classical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $P\\subset\\mathbb R^3$ be a convex polyhedron with nonempty interior, made of homogeneous material, with centroid $G$ (centre of mass of the uniform solid). A face $f$ of $P$ is *stable* if the orthogonal projection of $G$ onto the plane of $f$ lies in the relative interior of $f$: then $P$ can rest on a horizontal plane on $f$ in stable equilibrium. Call $P$ *nondegenerate* if for no face this projection lies on the relative boundary of the face. $P$ is *monostable* if it is nondegenerate and has exactly one stable face. Let $F_{\\min}$ be the least number of faces of a homogeneous monostable polyhedron.\n\nKnown: Conway and Guy (1969) constructed a homogeneous monostable polyhedron with 19 faces and proved that no homogeneous tetrahedron is monostable, so $F_{\\min}\\ge 5$. Bezdek (2011) reduced the count to 18 faces and Reshetov (2014), by a computer search, to 14 faces. No better lower bound is known for homogeneous polyhedra; for point masses at the vertices (0-skeletons) a computer-assisted lower bound exists for the mono-unstable and mono-monostatic cases, but not for monostability.\n\n**Problem.** Determine $F_{\\min}$, where $5\\le F_{\\min}\\le 14$. In particular: is there a homo",
+      "verify_note": "An upper end b below 14 is certified by a program that reads an explicit polyhedron with rational vertex coordinates and checks in exact rational arithmetic convexity, the face count b, the exact centroid, exactly one stable face and nondegeneracy. A lower end a above 5 needs a program that checks exact or rational SDP infeasibility certificates for every combinatorial type with fewer than a faces; reviewers read it.",
+      "url": "https://lefttosolve.com/physics/p/fewest-faces-homogeneous-monostable-polyhedron",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=fewest-faces-homogeneous-monostable-polyhedron><VERIFY=certified>"
+    },
+    {
+      "problem_id": "refined-bmv-general-lower-bound",
+      "title": "General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture",
+      "verify": "lean",
+      "fields": [
+        "Mathematical Physics",
+        "Quantum Mechanics",
+        "Statistical Mechanics"
+      ],
+      "statement_preview": "Let $d,n,m$ be arbitrary positive integers and let $H,K\\in M_d(\\mathbb C)$ be Hermitian matrices. Set $A=e^H$ and $B=e^K$.\n\nLet $\\mathcal W_{n,m}(A,B)$ denote the set of formal words consisting of exactly $n$ copies of $A$ and $m$ copies of $B$, with each distinct ordering counted once.\n\nDefine\n\n$$\\mathcal A_{n,m}(A,B)=\\frac{1}{\\binom{n+m}{n}}\\sum_{W\\in\\mathcal W_{n,m}(A,B)}\\operatorname{Re}\\operatorname{Tr}(W).$$\n\nProve or disprove that, for every such choice of dimension, integers and Hermitian matrices,\n\n$$\\mathcal A_{n,m}(e^H,e^K)\\geq\\operatorname{Tr}(e^{nH+mK}).$$\n\nHere the exponential is the matrix exponential. This proposal concerns only the lower bound of the refined BMV conjecture, not its disproved upper bound.",
+      "verify_note": "The proposed inequality is an exact mathematical statement involving finite-dimensional complex Hermitian matrices, matrix exponentials, traces and finite combinatorial sums. A faithful Lean 4 formalization and kernel-checked proof of the universal inequality or its negation would resolve the stated problem. Verification of isolated numerical examples or special cases alone would not settle the general conjecture.",
+      "url": "https://lefttosolve.com/physics/p/refined-bmv-general-lower-bound",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=refined-bmv-general-lower-bound><VERIFY=lean>"
+    },
+    {
+      "problem_id": "couette-2d-global-stability-reynolds",
+      "title": "Global stability Reynolds number of two-dimensional plane Couette flow",
+      "verify": "certified",
+      "fields": [
+        "Fluid Dynamics",
+        "Mathematical Physics",
+        "Nonlinear Dynamics & Chaos"
+      ],
+      "statement_preview": "Let $\\Omega=\\mathbb T_L\\times(-\\tfrac12,\\tfrac12)$ with $\\mathbb T_L=\\mathbb R/L\\mathbb Z$ (streamwise period $L$, wall-normal coordinate $y$). The laminar plane Couette flow $U=(y,0)$ is driven by walls at $y=\\pm\\tfrac12$ moving with speeds $\\pm\\tfrac12$. All quantities are dimensionless: lengths in units of the full gap $h$, velocities in units of the full wall-velocity difference, so $Re=1/\\nu$ (this is 4 times the Reynolds number based on half-gap and half-velocity difference). A two-dimensional perturbation $u=(u_1,u_2)$ obeys\n\n$$\\partial_t u+y\\,\\partial_x u+(u_2,0)+(u\\cdot\\nabla)u=-\\nabla p+\\tfrac{1}{Re}\\Delta u,\\qquad \\nabla\\cdot u=0,\\qquad u|_{y=\\pm1/2}=0,$$\n\nwith $u$ and $p$ both $L$-periodic in $x$ (no imposed mean pressure gradient). Let $H$ be the closure in $L^2(\\Omega)$ of the smooth, $x$-periodic, divergence-free fields with compact support in $y\\in(-\\tfrac12,\\tfrac12)$. For every $u_{\\rm in}\\in H$ there is a unique global weak (Leray-Hopf) solution in two dimensions. Say the laminar flow is **globally stable at** $Re$ if every such solution satisfies $\\|u(t)\\|_{L^2(\\Omega)}\\to0$ as $t\\to\\infty$. Define\n\n$$Re_G(L)=\\sup\\{R>0:\\ \\text{the laminar flow is globally stable",
+      "verify_note": "run.py prints $[a,b]$ proved to contain $\\kappa(1659/1000)$: typically $a=0$ and $b=1/R$ from a Lyapunov certificate (exact rationals plus mpmath interval arithmetic) for all $Re\\le R$, with the analytic reduction and tail bounds in README.md, which a person must read. Progress: $b\\lt1/R_*$, or $a\\gt0$. The sandbox has no SDP solver or python-flint, so the certificate is embedded and checked, not searched for. Whether larger certificates fit in 10 min is untested. $Re_G=+\\infty$ needs a proof.",
+      "url": "https://lefttosolve.com/physics/p/couette-2d-global-stability-reynolds",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=couette-2d-global-stability-reynolds><VERIFY=certified>"
+    },
+    {
+      "problem_id": "ground-state-energy-spin-half-pyrochlore-heisenberg-antiferromagnet",
+      "title": "Ground-state energy per site of the spin-1/2 Heisenberg antiferromagnet on the pyrochlore lattice",
+      "verify": "certified",
+      "fields": [
+        "Condensed Matter",
+        "Quantum Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $\\mathcal P$ be the pyrochlore lattice: the sites of a three-dimensional network of corner-sharing regular tetrahedra (the midpoints of the bonds of the diamond lattice). Every site has 6 nearest neighbours and belongs to exactly two tetrahedra, so there are 3 bonds and $1/2$ tetrahedron per site, and every nearest-neighbour bond lies in exactly one tetrahedron. For a finite region $\\Lambda$ of $\\mathcal P$ put a spin $1/2$ on each site and let\n\n$$H_\\Lambda=\\sum_{\\langle ij\\rangle\\subset\\Lambda}\\vec S_i\\cdot\\vec S_j,$$\n\nthe sum running over nearest-neighbour bonds inside $\\Lambda$, with $\\vec S_i$ the spin-1/2 operators ($\\vec S_i^2=3/4$) and coupling $J=1$. Let $E_0(\\Lambda)$ be the smallest eigenvalue of $H_\\Lambda$. The ground-state energy per site in the thermodynamic limit,\n\n$$e_0=\\lim_{\\Lambda\\uparrow\\mathcal P}\\frac{E_0(\\Lambda)}{|\\Lambda|},$$\n\nexists along van Hove sequences (for instance $L\\times L\\times L$ blocks of cubic unit cells). Elementary bounds: $e_0\\ge-3/4$, since a tetrahedron's energy is at least $-3/2$; $e_0\\le-3/8$ from a covering by nearest-neighbour singlets.\n\n**Question.** Determine $e_0$. A complete answer is its exact value with a proof. Since no exa",
+      "verify_note": "run.py prints an interval proved to contain $e_0$: an upper end from the exactly evaluated energy of an explicit state (e.g. total-singlet states on finite clusters tiling the lattice), or a lower end from an Anderson-type cluster decomposition with rigorous lower bounds on each cluster's ground energy, in exact or interval arithmetic; argument in README.md. Progress: lower end above -0.5415476 (best checker-accepted, 2 Dec 2026) or upper end below -0.46713 (best proved); below -0.48947 also beats the best variational estimate.",
+      "url": "https://lefttosolve.com/physics/p/ground-state-energy-spin-half-pyrochlore-heisenberg-antiferromagnet",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=ground-state-energy-spin-half-pyrochlore-heisenberg-antiferromagnet><VERIFY=certified>"
+    },
+    {
+      "problem_id": "ground-state-energy-spin-half-triangular-heisenberg-antiferromagnet",
+      "title": "Ground-state energy per site of the spin-1/2 Heisenberg antiferromagnet on the triangular lattice",
+      "verify": "certified",
+      "fields": [
+        "Condensed Matter",
+        "Quantum Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $\\Lambda_L$ be the $L\\times L$ triangular lattice with periodic boundary conditions (each site has six nearest neighbours) and consider the spin-1/2 nearest-neighbour Heisenberg antiferromagnet\n$$H_L=\\sum_{\\langle i,j\\rangle}\\mathbf S_i\\cdot\\mathbf S_j ,$$\nwith exchange $J=1$, where $\\mathbf S_i=\\tfrac12\\boldsymbol\\sigma_i$ and the sum runs over the $3L^2$ nearest-neighbour bonds. Let $E_0(L)$ be the lowest eigenvalue of $H_L$. The ground-state energy per site\n$$e_0=\\lim_{L\\to\\infty}\\frac{E_0(L)}{L^2}$$\nexists and does not depend on the boundary conditions (standard subadditivity argument). This is the paradigm of a geometrically frustrated quantum magnet (Anderson's 1973 resonating-valence-bond proposal); today it is believed to have weak $120^\\circ$ order, and it models compounds such as Ba$_3$CoSb$_2$O$_9$.\n\nTwo elementary rigorous bounds frame the problem. *Lower (Anderson-type):* if a finite cluster $C$ contains the same number $k$ of bonds in each of the three bond directions, then $H_L$ is $1/k$ times a sum of translates of the cluster Hamiltonian, one per site, so $e_0\\ge\\lambda_{\\min}(H_C)/k$. *Upper:* tiling the lattice by copies of a finite cluster $C$ with $n$ sites",
+      "verify_note": "run.py prints [a, b], checked in exact rational arithmetic, with the argument in README.md. A lower end comes from a dual certificate (e.g. an SDP relaxation solution rounded to exact rationals with a verified positive semidefinite slack, or an exactly verified cluster bound); an upper end from the exactly evaluated energy of an explicit state (e.g. cluster products or an MPS contracted with rigorous error control). Progress: a >= -0.60 or b <= -0.53. Re-run in the sandbox and read by reviewers.",
+      "url": "https://lefttosolve.com/physics/p/ground-state-energy-spin-half-triangular-heisenberg-antiferromagnet",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=ground-state-energy-spin-half-triangular-heisenberg-antiferromagnet><VERIFY=certified>"
+    },
+    {
+      "problem_id": "growth-constant-polyhexes-triangular-lattice-site-animals",
+      "title": "Growth constant of polyhexes (site animals of the triangular lattice)",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics",
+        "Soft Matter & Biophysics"
+      ],
+      "statement_preview": "A polyhex with $n$ cells is a finite set of $n$ cells of the regular hexagonal tiling of the plane that is connected through cells sharing an edge; equivalently, a connected set of $n$ sites of the triangular lattice (each site has six neighbours), i.e. a site lattice animal of the triangular lattice. Let $H(n)$ be the number of polyhexes with $n$ cells counted up to translation only (fixed polyhexes; rotations and reflections give different ones): $H(1)=1$, $H(2)=3$, $H(3)=11$, $H(4)=44$, $H(5)=186$, $H(6)=814$, $H(7)=3652$, $H(8)=16689$ (OEIS A001207). Klarner's concatenation argument gives $H(m)H(n)\\le H(m+n)$, so the limit\n\n$$\\lambda_H=\\lim_{n\\to\\infty}H(n)^{1/n}=\\sup_{n\\ge1}H(n)^{1/n}$$\n\nexists. In statistical physics lattice animals model branched polymers and percolation clusters, and $\\log\\lambda_H$ is the entropy per monomer of a large branched polymer on the triangular lattice (in units of $k_B$); $1/\\lambda_H$ is the critical fugacity of the animal generating function.\n\n**Question.** Determine $\\lambda_H$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\lambda_H$ ",
+      "verify_note": "run.py prints an interval proved to contain $\\lambda_H$, checked in exact rational arithmetic, with the argument in README.md: e.g. an upper bound from a rational supersolution of a finite system of recurrences or twig counts, or a lower bound from exact counts H(n) by the Rands-Welsh argument or a transfer-matrix bound with a rational certificate. Progress: upper end below 5.9047, or lower end above 4.8049; run.py may read the published counts up to n = 46 (Guttmann 2009) as input. The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/growth-constant-polyhexes-triangular-lattice-site-animals",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=growth-constant-polyhexes-triangular-lattice-site-animals><VERIFY=certified>"
+    },
+    {
+      "problem_id": "growth-constant-polyiamonds-honeycomb-site-animals",
+      "title": "Growth constant of polyiamonds (site animals of the honeycomb lattice)",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics",
+        "Soft Matter & Biophysics"
+      ],
+      "statement_preview": "A polyiamond with $n$ cells is a finite set of $n$ unit triangles of the regular triangular tiling of the plane that is connected through triangles sharing an edge (equivalently, a site animal of the honeycomb lattice, whose sites are the triangles). Let $T(n)$ be the number of polyiamonds with $n$ cells counted up to translation only (fixed polyiamonds; rotations and reflections give different ones): $T(1)=2$, $T(2)=3$, $T(3)=6$, $T(4)=14$, $T(5)=36$, $T(6)=94$, $T(7)=250$, $T(8)=675$ (OEIS A001420). The limit\n\n$$\\lambda_T=\\lim_{n\\to\\infty}T(n)^{1/n}$$\n\nexists (Klarner), and Bui (2023) proved $T(l+m)\\ge T(l)T(m)$ whenever $l$ and $m$ are not both 1 ($T(2)=3\\lt T(1)^2$), so $\\lambda_T\\ge T(n)^{1/n}$ for every $n\\ge2$ and $\\lambda_T=\\sup_{n\\ge1}T(n)^{1/n}$. In statistical physics lattice animals model branched polymers and percolation clusters, and $\\log\\lambda_T$ is the entropy per monomer of a large branched polymer on the honeycomb lattice (in units of $k_B$).\n\n**Question.** Determine $\\lambda_T$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\lambda_T$ lies in an interva",
+      "verify_note": "run.py prints an interval proved to contain $\\lambda_T$, checked in exact rational arithmetic, with the argument in README.md: e.g. an upper bound from a rational supersolution of a system of recurrences (as in Bui 2025), or a lower bound $T(n)^{1/n}$ from a count $T(n)$ that run.py recomputes. Progress: lower end above 2.8578 or upper end below $1+2z+3z^2=3.6107186\\ldots$ ($2z^3+z^2=1$). Upper-bound certificates fit the sandbox; recounting $T(n)$ for $n\\gt75$ likely does not. The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/growth-constant-polyiamonds-honeycomb-site-animals",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=growth-constant-polyiamonds-honeycomb-site-animals><VERIFY=certified>"
+    },
+    {
+      "problem_id": "hausdorff-dimension-classical-lorenz-attractor",
+      "title": "Hausdorff dimension of the Lorenz attractor at the classical parameters",
+      "verify": "certified",
+      "fields": [
+        "Nonlinear Dynamics & Chaos",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Consider the Lorenz system\n$$\\dot x = \\sigma(y - x), \\qquad \\dot y = x(\\rho - z) - y, \\qquad \\dot z = xy - \\beta z$$\nwith the classical parameters $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$. Tucker (2002, computer-assisted) proved that the flow has a robust singular-hyperbolic (geometric Lorenz) attractor $\\Lambda$ containing the origin, which settled Smale's 14th problem; $\\Lambda$ is the closure of the unstable manifold of the origin. Let\n$$d = \\dim_H \\Lambda$$\nbe its Hausdorff dimension.\n\nKnown: $d \\gt 2$: Moreira, Pacifico and Romaña (Bull. AMS 57, 2020) proved that geometric Lorenz attractors have Hausdorff dimension strictly greater than 2, and Tucker showed that the classical attractor is a geometric Lorenz attractor, as is generally accepted; arXiv 2610.13160 (2026) gives the same strict inequality for robustly transitive attractors of three-dimensional flows. Neither gives an explicit margin. Above: $d$ is at most the Lyapunov dimension of the global attractor, which Leonov (2002; Leonov, Kuznetsov, Korzhemanova and Kusakin 2016) computed exactly as $3 - 2(\\sigma + 1 + \\beta)/\\bigl(\\sigma + 1 + \\sqrt{(\\sigma - 1)^2 + 4\\sigma\\rho}\\bigr) = 2.40131\\ldots$, the local Lyapunov d",
+      "verify_note": "An upper end u < 2.4013 is certified by an interval-arithmetic program that encloses the section attractor Λ ∩ Σ for a Poincaré section Σ (as in Tucker's proof), bounds its dimension by explicit covers under the return map, and relates this to dim_H Λ by an argument given in README.md. A Douady–Oesterlé singular-value bound over any set containing the origin cannot go below 2.4013. A lower end above 2 needs a certified invariant subset (e.g. a horseshoe) with a proved dimension estimate. Re-run in the sandbox and read by reviewers.",
+      "url": "https://lefttosolve.com/physics/p/hausdorff-dimension-classical-lorenz-attractor",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=hausdorff-dimension-classical-lorenz-attractor><VERIFY=certified>"
+    },
+    {
+      "problem_id": "ppt-state-schmidt-number-three-two-ququarts",
+      "title": "Is there a PPT state of two ququarts with Schmidt number three?",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "Let $H=\\mathbb C^4\\otimes\\mathbb C^4$. A density matrix on $H$ is a positive semidefinite $16\\times16$ complex matrix $\\rho$ with $\\operatorname{tr}\\rho=1$. Its partial transpose is $\\rho^{\\Gamma}=(\\mathrm{id}\\otimes T)(\\rho)$, i.e. $\\langle ij|\\rho^{\\Gamma}|kl\\rangle=\\langle il|\\rho|kj\\rangle$, and $\\rho$ is PPT if $\\rho^{\\Gamma}$ is positive semidefinite. The Schmidt rank of a nonzero vector $\\psi=\\sum_{i,j}c_{ij}\\,e_i\\otimes e_j\\in H$ is the rank of the $4\\times4$ matrix $(c_{ij})$. The Schmidt number of $\\rho$ is the least $k$ such that $\\rho$ is a finite convex combination $\\sum_m p_m|\\psi_m\\rangle\\langle\\psi_m|$ of projectors onto unit vectors $\\psi_m$ of Schmidt rank at most $k$.\n\nQuestion: does there exist a PPT density matrix on $\\mathbb C^4\\otimes\\mathbb C^4$ with Schmidt number at least 3, that is, one that is not a finite convex combination of projectors onto unit vectors of Schmidt rank at most 2?\n\nEquivalently (by the duality between Schmidt number and $k$-positive maps): is there a 2-positive linear map $M_4(\\mathbb C)\\to M_4(\\mathbb C)$ that is not decomposable?\n\nKnown: on $\\mathbb C^3\\otimes\\mathbb C^3$ every PPT state has Schmidt number at most 2 (Yang, Leung and ",
+      "verify_note": "A Lean 4 proof of the formal statement or of its negation. The formal statement defines density matrices, the partial transpose, PPT, Schmidt rank (rank of the 4x4 coefficient matrix) and Schmidt number (finite convex combinations of projectors) directly. A yes will typically give an explicit PPT state and a witness W with tr(W rho) negative and W nonnegative on all Schmidt-rank-2 vectors, both proved in Lean; any duality or witness lemma must itself be proved in Lean.",
+      "url": "https://lefttosolve.com/physics/p/ppt-state-schmidt-number-three-two-ququarts",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=ppt-state-schmidt-number-three-two-ququarts><VERIFY=lean>"
+    },
+    {
+      "problem_id": "klarner-constant-polyomino-growth",
+      "title": "Klarner's constant: growth constant of lattice animals (polyominoes) on the square lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics",
+        "Soft Matter & Biophysics"
+      ],
+      "statement_preview": "A polyomino (a site lattice animal of the square lattice) is a finite set of cells of $\\mathbb Z^2$ that is connected through cells sharing an edge. Let $A(n)$ be the number of polyominoes with $n$ cells counted up to translation only (fixed polyominoes; rotations and reflections give different polyominoes): $A(1)=1$, $A(2)=2$, $A(3)=6$, $A(4)=19$, $A(5)=63$, $A(6)=216$, $A(7)=760$. Concatenation gives $A(m)A(n)\\le A(m+n)$, so the limit\n\n$$\\lambda=\\lim_{n\\to\\infty}A(n)^{1/n}=\\sup_{n\\ge1}A(n)^{1/n}$$\n\nexists (Klarner); Madras proved that $A(n+1)/A(n)\\to\\lambda$ as well. $\\lambda$ is Klarner's constant. In statistical physics lattice animals model branched polymers and percolation clusters, and $\\log\\lambda$ is the entropy per monomer of a large branched polymer on the square lattice (in units of $k_B$).\n\n**Question.** Determine $\\lambda$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\lambda$ lies in an interval $[a,b]$ with rational endpoints, where progress means $a$ above, or $b$ below, every bound listed under why it is open.",
+      "verify_note": "run.py prints an interval proved to contain $\\lambda$, e.g. an upper bound from a rational certificate for a system of recurrences (Bui) or from twigs, or a lower bound from a twisted-cylinder transfer matrix, in exact arithmetic, with the error analysis in README.md. Progress: lower end above 4.00253 or upper end below 4.29569. Upper-bound certificates fit the sandbox (10 min, 1 core, 2 GB); the record lower-bound run does not. The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/klarner-constant-polyomino-growth",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=klarner-constant-polyomino-growth><VERIFY=certified>"
+    },
+    {
+      "problem_id": "maximum-seven-qubit-distance-two-code",
+      "title": "Maximum dimension of a seven-qubit distance-two code",
+      "verify": "lean",
+      "fields": [
+        "Quantum Information"
+      ],
+      "statement_preview": "Work on $H=(\\mathbb C^2)^{\\otimes 7}$ with its standard inner product. For $j=1,\\ldots,7$ and $A\\in\\{X,Y,Z\\}$, let $A_j$ act as $A$ on qubit $j$ and as the identity on the other six qubits, where\n$$X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad Y=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\qquad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$$\nA code is the image of an orthogonal projector $P$ on $H$, so $P^*=P=P^2$. It detects every error acting on at most one qubit if for each $j$ and $A$ there is a scalar $c_{j,A}\\in\\mathbb C$ such that\n$$P A_j P=c_{j,A}P.$$\nThe identity and these three matrices span the operators on a single qubit. The scalars are unrestricted, and the code may be impure or nonadditive.\n\nWhat is the maximum rank of $P$ subject to these conditions? The known bounds leave $24$, $25$, and $26$ as the possible values.",
+      "verify_note": "Use Lean 4 and Mathlib to check an orthogonal projector of the claimed rank satisfying all 21 scalar compression equations, and a proof that every projector satisfying those equations has rank at most the claimed value. An existence proof and a rank bound may use different arguments.",
+      "url": "https://lefttosolve.com/physics/p/maximum-seven-qubit-distance-two-code",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=maximum-seven-qubit-distance-two-code><VERIFY=lean>"
+    },
+    {
+      "problem_id": "honeycomb-lattice-monomer-dimer-entropy",
+      "title": "Monomer-dimer entropy of the honeycomb lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $H(m,n)$ be the graph with vertex set $\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$, edges $(i,j)$–$(i,j+1)$ for $j\\lt n$, and edges $(i,j)$–$(i+1,j)$ for $i\\lt m$ only when $i+j$ is even. It is a finite piece of the honeycomb lattice drawn as a brick wall: $H(2,3)$ is a hexagon and $H(2,5)$ is two hexagons sharing an edge. Let $M(m,n)$ be the number of matchings of $H(m,n)$ (sets of pairwise vertex-disjoint edges, the empty set included): $M(1,2)=2$, $M(2,3)=18$, $M(2,5)=148$, $M(4,4)=2679$. Equivalently, $M(m,n)$ is the partition function of the monomer-dimer model on $H(m,n)$ with monomer and dimer activities both equal to 1. The limit\n\n$$h_{\\rm hc}=\\lim_{m,n\\to\\infty}\\frac{\\ln M(m,n)}{mn}$$\n\nexists (natural logarithm, per site). It is the monomer-dimer entropy of the honeycomb lattice, $h_{\\rm hc}\\approx0.5817$. It is not the dimer (perfect matching) entropy of the honeycomb lattice, which is exactly solvable by Pfaffian methods.\n\n**Question.** Determine $h_{\\rm hc}$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $h_{\\rm hc}\\in[a,b]$ with rational endpoints, where progress mean",
+      "verify_note": "run.py prints an interval proved to contain $h_{\\rm hc}$, for example bounds from transfer-matrix eigenvalues on honeycomb strips (as Friedland and Peled did for the square lattice) evaluated in exact rational or interval arithmetic, with the theorem behind the bound and the error analysis in README.md. Progress: a lower end above 0.58170036482 or an upper end below 0.58170036794. The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/honeycomb-lattice-monomer-dimer-entropy",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=honeycomb-lattice-monomer-dimer-entropy><VERIFY=certified>"
+    },
+    {
+      "problem_id": "cubic-lattice-site-percolation-threshold",
+      "title": "Site percolation threshold of the simple cubic lattice",
+      "verify": "certified",
+      "fields": [
+        "Statistical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Consider the simple cubic lattice $\\mathbb Z^3$, with an edge between two vertices at Euclidean distance 1 (each vertex has 6 neighbours). Fix $p\\in[0,1]$ and declare each vertex *open* with probability $p$ and *closed* otherwise, independently of all other vertices; write $\\mathbb P_p$ for this product measure. An open path is a nearest-neighbour path all of whose vertices are open. Let $\\theta(p)=\\mathbb P_p(\\text{the origin lies in an infinite open path-connected cluster})$; $\\theta$ is non-decreasing in $p$. The critical probability (site percolation threshold) is\n\n$$p_c^{\\mathrm{site}}(\\mathbb Z^3)=\\sup\\{p\\in[0,1]:\\ \\theta(p)=0\\}.$$\n\nIt is a dimensionless number in $(0,1)$; it is the same for every choice of the origin by translation invariance. It is expected to be about $0.31$ (non-rigorous; Ball gives the 99.9999% statistical confidence interval $[0.3110,0.3118]$), but no exact value or closed form is known.\n\n**Question.** Determine $p_c^{\\mathrm{site}}(\\mathbb Z^3)$. A complete answer would be its exact value with a proof. The checkable form of the question is a rigorous enclosure: a proof that $p_c^{\\mathrm{site}}(\\mathbb Z^3)$ lies in an interval $[a,b]$ with rational en",
+      "verify_note": "run.py prints an interval proved to contain $p_c^{\\mathrm{site}}(\\mathbb Z^3)$, in exact rational or outward-rounded interval arithmetic, with README.md stating the theorem used (e.g. an enumeration or finite-volume subcriticality criterion for the lower end, a block or coupling argument for the upper end) and why it applies. The rerun checks only what is printed; a reviewer checks the argument. Limits: 10 min, 1 core, 2 GB; no improving computation is known to fit them (unreviewed attempts elsewhere used far more). The exact value stays open.",
+      "url": "https://lefttosolve.com/physics/p/cubic-lattice-site-percolation-threshold",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=cubic-lattice-site-percolation-threshold><VERIFY=certified>"
+    },
+    {
+      "problem_id": "planar-central-configurations-eight-equal-masses",
+      "title": "The complete list of planar central configurations of eight equal masses",
+      "verify": "certified",
+      "fields": [
+        "Classical Mechanics",
+        "Mathematical Physics",
+        "Computational Physics"
+      ],
+      "statement_preview": "Place $n$ point masses $m_1=\\dots=m_n=1$ at distinct points $q_1,\\dots,q_n \\in \\mathbb{R}^2$ with centre of mass $c = \\frac1n\\sum_i q_i$. The configuration is a *central configuration* (CC) of the Newtonian $n$-body problem if there is $\\lambda \\in \\mathbb{R}$ with\n$$\\sum_{j \\ne i} \\frac{q_j - q_i}{|q_j - q_i|^3} = -\\lambda\\,(q_i - c), \\qquad i = 1,\\dots,n .$$\nThese are exactly the shapes that can rotate rigidly (relative equilibria). Two CCs are *equivalent* if one is obtained from the other by translation, rotation, reflection, scaling and relabelling of the bodies. Let $N_n$ be the number of equivalence classes (a priori possibly infinite: finiteness for every choice of masses is Smale's sixth problem, and it is not known for eight equal masses).\n\nKnown: Moczurad and Zgliczyński (Celest. Mech. Dyn. Astr. 2019) gave a computer-assisted proof of the full list for $n = 5, 6, 7$ (all of them have a reflection symmetry) and proved that CCs without reflection symmetry exist for $n = 8, 9, 10$. For $n = 8$ there are numerical listings (Moeckel 1989; Ferrario, unpublished) and 20 pairwise inequivalent classes whose existence has been certified by interval arithmetic, but no proof that t",
+      "verify_note": "A finite upper end b is certified by a search-free checker reading a certificate: a cover of the normalised configuration space (with proved a priori distance bounds) by boxes, each tagged with the interval inequality that excludes it or with Krawczyk data proving it holds exactly one CC. The checker verifies every box in outward-rounded arithmetic, checks the cover and prints [a, b]; reviewers read it. Brute-force subdivision (about 100 hours for seven bodies in 2019) cannot fit the sandbox limit, so a stronger reduction is needed. New classes alone and N_8 = infinity cannot be recorded.",
+      "url": "https://lefttosolve.com/physics/p/planar-central-configurations-eight-equal-masses",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=planar-central-configurations-eight-equal-masses><VERIFY=certified>"
+    },
+    {
+      "problem_id": "relative-equilibria-eight-identical-point-vortices",
+      "title": "The complete list of relative equilibria of eight identical point vortices in the plane",
+      "verify": "certified",
+      "fields": [
+        "Fluid Dynamics",
+        "Classical Mechanics",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Consider $N$ point vortices of equal circulation $\\Gamma = 1$ at distinct points $z_1, \\dots, z_N \\in \\mathbb{C}$ of an ideal planar fluid (Helmholtz–Kirchhoff dynamics, $\\dot{\\bar z}_k = \\frac{1}{2\\pi i}\\sum_{j \\ne k} \\frac{1}{z_k - z_j}$). The configuration is a *relative equilibrium* if it rotates rigidly about its centre of vorticity $c = \\frac1N \\sum_k z_k$; equivalently, there is a real $\\lambda$ with\n$$\\sum_{j \\ne k} \\frac{z_k - z_j}{|z_k - z_j|^2} = \\lambda\\,(z_k - c), \\qquad k = 1, \\dots, N,$$\nand then automatically $\\lambda = N(N-1) / \\bigl(2\\sum_k |z_k - c|^2\\bigr) \\gt 0$. Two relative equilibria are *equivalent* if one is obtained from the other by translation, rotation, reflection, scaling and relabelling. Let $V_N$ be the number of equivalence classes (a priori possibly infinite).\n\nKnown: the classes are listed exactly for small $N$; Faugère and Svartz (ISSAC 2012) solved the symmetric polynomial system exactly up to $N = 7$, and $N = 4$ and $N = 5$ were reclassified independently in 2026 (arXiv 2609.15090; arXiv 2610.00358, which finds five classes for $N = 5$). For $N = 8$, three classes are known in closed form (the regular octagon, the regular heptagon with a vort",
+      "verify_note": "A finite upper end b is certified by a search-free checker reading a certificate: a box cover of the normalised configuration space, each box excluded by an interval inequality or shown by Krawczyk data to hold exactly one solution, or an exact algebraic certificate with certified real-root isolation. The checker verifies the certificate without recomputing it, within the sandbox limit (about 30 minutes), and reviewers read it. New classes alone and V_8 = infinity cannot be recorded.",
+      "url": "https://lefttosolve.com/physics/p/relative-equilibria-eight-identical-point-vortices",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=relative-equilibria-eight-identical-point-vortices><VERIFY=certified>"
+    },
+    {
+      "problem_id": "spatial-central-configurations-seven-equal-masses",
+      "title": "The complete list of spatial central configurations of seven equal masses",
+      "verify": "certified",
+      "fields": [
+        "Classical Mechanics",
+        "Mathematical Physics",
+        "Computational Physics"
+      ],
+      "statement_preview": "Place $n$ point masses $m_1=\\dots=m_n=1$ at distinct points $q_1,\\dots,q_n\\in\\mathbb R^3$ with centre of mass $c=\\frac1n\\sum_i q_i$. The configuration is a *central configuration* (CC) of the Newtonian $n$-body problem if there is $\\lambda\\in\\mathbb R$ with\n$$\\sum_{j\\ne i}\\frac{q_j-q_i}{|q_j-q_i|^3}=-\\lambda\\,(q_i-c),\\qquad i=1,\\dots,n.$$\nCall it *non-planar* if the $q_i$ do not lie in a common plane. Two CCs are *equivalent* if one is obtained from the other by translation, rotation, reflection, scaling and relabelling of the bodies. Let $M_n$ be the number of equivalence classes of non-planar CCs of $n$ equal masses (a priori possibly infinite).\n\nKnown: $M_4=1$ (the regular tetrahedron). Moczurad and Zgliczyński (Celest. Mech. Dyn. Astr. 2020; arXiv:2006.06768) gave a computer-assisted proof that $M_5=4$ and $M_6=9$, each class having a reflection symmetry; the planar lists for $n\\le 7$ are also certified (arXiv:1812.07279). For $n=7$ no complete list is known. Hampton and Santoprete (2007) constructed families of spatial seven-body CCs with partly equal masses. Besevic (arXiv:2611.33570, November 2026) certified the existence of 20 pairwise inequivalent non-planar classes for $n",
+      "verify_note": "A finite upper end b is certified by a search-free checker reading a certificate: a cover of the normalised configuration space (with proved a priori distance bounds) by boxes, each tagged with the interval inequality that excludes it or with Krawczyk data proving it holds exactly one CC. The checker verifies every box in outward-rounded arithmetic, checks the cover and prints [a, b] for non-planar classes; reviewers read it. Brute-force subdivision (100 hours for seven bodies in the plane) cannot fit the sandbox limit. New classes alone and M_7 = infinity cannot be recorded.",
+      "url": "https://lefttosolve.com/physics/p/spatial-central-configurations-seven-equal-masses",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=spatial-central-configurations-seven-equal-masses><VERIFY=certified>"
+    },
+    {
+      "problem_id": "henon-map-topological-entropy",
+      "title": "Topological entropy of the Hénon map at the classical parameters a = 1.4, b = 0.3",
+      "verify": "certified",
+      "fields": [
+        "Nonlinear Dynamics & Chaos",
+        "Mathematical Physics"
+      ],
+      "statement_preview": "Let $H:\\mathbb R^2\\to\\mathbb R^2$ be the Hénon map $H(x,y)=(1+y-ax^2,\\ bx)$ with the classical parameters $a=7/5$, $b=3/10$ (Hénon 1976). $H$ is a polynomial diffeomorphism of the plane with constant Jacobian determinant $-b$. Let $K$ be the set of points $z\\in\\mathbb R^2$ whose full orbit $\\{H^n(z):n\\in\\mathbb Z\\}$ is bounded. $K$ is compact and $H$-invariant (every orbit that leaves a suitable square escapes to infinity forward or backward in time, Devaney and Nitecki 1979), it contains every compact invariant set of $H$, in particular the Hénon attractor, and every $H$-invariant Borel probability measure on $\\mathbb R^2$ is supported in $K$.\n\nDefine\n\n$$h=h_{\\mathrm{top}}(H|_K),$$\n\nthe topological entropy (Adler–Konheim–McAndrew, equivalently Bowen) of the compact system $(K,H)$, per iteration of $H$, with the natural logarithm. This is the number written $h_{\\mathrm{top}}(f_{c,b}|_{\\mathbb R^2})$ in the Banff list of open problems on Hénon maps (arXiv 2312.03907, §7.2.1), where the map is written in the affinely conjugate form $f_{c,b}$; topological entropy is invariant under conjugacy. By the variational principle $h$ is also the supremum of the Kolmogorov–Sinai entropies of $H",
+      "verify_note": "run.py prints an interval proved to contain $h$, in exact rational or outward-rounded interval arithmetic (mpmath iv), with the argument in README.md, e.g. a validated upper bound via a rigorous box covering of $K$ with an explicit error estimate, or a lower bound from a verified horseshoe or covering relations. Progress: upper end below $\\log 2$ or lower end above 0.46469. Beating 0.46469 leaves under 0.0003 of room and likely needs a precomputed certificate inside run.py (10 min, 1 core, 2 GB, no network).",
+      "url": "https://lefttosolve.com/physics/p/henon-map-topological-entropy",
+      "goal_dsl": "<GOAL><TYPE=PHYSICS><ID=henon-map-topological-entropy><VERIFY=certified>"
+    }
+  ]
+}

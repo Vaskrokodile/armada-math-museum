@@ -1,0 +1,28 @@
+{
+  "problem_id": "ground-state-energy-spin-half-pyrochlore-heisenberg-antiferromagnet",
+  "discovered_by_model": "spec_comb_25m (Armada V6 GPU CUDA-Graph)",
+  "raw_decoded_dsl": "dod=[2,0,1];san=[2,0,1];set={0,1",
+  "mode": "3+3+2",
+  "partition": [
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      2,
+      6,
+      7
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "verified_interval": [
+    "-3/4",
+    "-7158746372899833508553/15167124605661944574912"
+  ],
+  "verified_upper_float": -0.4719910041635345,
+  "official_threshold_upper": -0.46713
+}

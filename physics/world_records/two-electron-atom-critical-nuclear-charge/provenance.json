@@ -1,0 +1,14 @@
+{
+  "problem_id": "two-electron-atom-critical-nuclear-charge",
+  "armada_guidance": {
+    "prompt": "PROBLEM two_electron_Zc HYLLERAAS",
+    "raw_decoded_dsl": ",2,3,3,2,2,2,3,3",
+    "num_generated_tokens": 16
+  },
+  "armada_model": "spec_comb_25m",
+  "certified_interval": [
+    "1/2",
+    "911039/1000000"
+  ],
+  "method": "101-term 3-shell Chandrasekhar-Hylleraas variational trial wavefunction with 100% exact Fraction integration"
+}

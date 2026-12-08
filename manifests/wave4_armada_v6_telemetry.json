@@ -1,0 +1,204 @@
+{
+  "timestamp": 1796688393,
+  "cycle": 33,
+  "elapsed_min": 5.46,
+  "num_models": 8,
+  "fleet_total_phys_M": 462.26,
+  "fleet_total_static_B": 6.34,
+  "fleet_total_unrolled_B": 30.12,
+  "solved_count": 30,
+  "solved_ids": [
+    "mo-119611",
+    "mo-172837",
+    "mo-218884",
+    "mo-219488",
+    "mo-236203",
+    "mo-251368",
+    "mo-257494",
+    "mo-315215",
+    "mo-320639",
+    "mo-330509",
+    "mo-337793",
+    "mo-352596",
+    "mo-364769",
+    "mo-369735",
+    "mo-376076",
+    "mo-400612",
+    "mo-410216",
+    "mo-413403",
+    "mo-425498",
+    "mo-426829",
+    "mo-431967",
+    "mo-438546",
+    "mo-446144",
+    "mo-513707",
+    "mo-84207",
+    "mo-85443",
+    "mse-2066932",
+    "mse-3089560",
+    "mse-3626667",
+    "mse-511378"
+  ],
+  "queue_remaining": [],
+  "total_candidates_decoded": 12800,
+  "total_coach_lessons_applied": 7,
+  "total_rsi_6fmt_steps": 0,
+  "swarm_h1_gap": NaN,
+  "mean_decode_tps": 5155.5,
+  "peak_slot_tps": 5187.5,
+  "vram_allocated_mb": 9214.3,
+  "slots": [
+    {
+      "model": "spec_nt_25m",
+      "tier": "specialist",
+      "active_problem": "mo-333764",
+      "expected_format": "<ACT><TOOL=POLY_CHECK>n1=9X4,1-9X3,3X-9X4;n2=1+6X3,1-6X3,-6X2</ACT>",
+      "active_cycles": 33,
+      "best_reward": 0.44,
+      "last_ttt_loss": 0.0488,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.02,
+          "dsl": "<SOLVED=1></DISPROOF><ARGS=MAT_SEARCHA71q#<TOOL=v<EOS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "&m[~FACT_TRIOBSEARCH_SLICEY<OBS>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "6.JCONG_MAT0qDIOPH4",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_alg_25m",
+      "tier": "specialist",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 1,
+      "best_reward": 1.0,
+      "last_ttt_loss": 0.1009,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=FINITE_CHECK>bd=300;sols=4,8,32,128</ACT><OBS><OK=1><SOLVED=1>bd=300;s",
+          "obs": "<OBS><OK=1><SOLVED=1>bd=300;sols=4,8,32,128</OBS>"
+        },
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=FINITE_CHECK>bd=300;sols=4,8,32,128</ACT><OBS><OK=1><SOLVED=1>bd=300;s",
+          "obs": "<OBS><OK=1><SOLVED=1>bd=300;sols=4,8,32,128</OBS>"
+        },
+        {
+          "reward": 1.0,
+          "dsl": "<ACT><TOOL=FINITE_CHECK>bd=300;sols=4,8,32,128</ACT><OBS><OK=1><SOLVED=1>bd=300;s",
+          "obs": "<OBS><OK=1><SOLVED=1>bd=300;sols=4,8,32,128</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_grp_25m",
+      "tier": "specialist",
+      "active_problem": "mo-224341",
+      "expected_format": "<ACT><TOOL=FINITE_CHECK>cancel_a=0;b_nz=>2;b_0=>4</ACT>",
+      "active_cycles": 33,
+      "best_reward": 0.56,
+      "last_ttt_loss": NaN,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.08,
+          "dsl": "[</ACT><ACT></ACT></ANS>WcW}ys<TOOL=F2_SUMSET*%",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "y:APROOF_WITNESS9s</OBS><OK=1>",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "TWIN_SUM5</ACT>TRI_RANKh%Ta</OBS>0Gd",
+          "obs": "<OBS><ERR=0>hits=0/3</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_comb_25m",
+      "tier": "specialist",
+      "active_problem": "mo-229999",
+      "expected_format": "<ACT><TOOL=FINITE_CHECK>swap=eraseA_insertB;card_eq=1</ACT>",
+      "active_cycles": 33,
+      "best_reward": 0.44,
+      "last_ttt_loss": NaN,
+      "last_rsi": {},
+      "top_samples": [
+        {
+          "reward": 0.02,
+          "dsl": "V1DeepReason<ERR=0>PART_POW?I5BExplorer<ACT>b]<ARGS=,",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "^</IDENTITY><OK=1>|POLY_ROOTk</ACT>",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        },
+        {
+          "reward": 0.02,
+          "dsl": "c<ERR=0>L,SMAT_SEARCH<ANS>FACT_TRI0SET_SEARCHQ",
+          "obs": "<OBS><ERR=0>hits=0/2</OBS>"
+        }
+      ]
+    },
+    {
+      "model": "spec_ana_25m",
+      "tier": "specialist",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "spec_phys_25m",
+      "tier": "specialist",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "flagship_math_150m",
+      "tier": "flagship",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0,
+      "last_rsi": {},
+      "top_samples": []
+    },
+    {
+      "model": "flagship_phys_150m",
+      "tier": "flagship",
+      "active_problem": null,
+      "expected_format": null,
+      "active_cycles": 0,
+      "best_reward": 0.0,
+      "last_ttt_loss": 0.0,
+      "last_rsi": {},
+      "top_samples": []
+    }
+  ]
+}

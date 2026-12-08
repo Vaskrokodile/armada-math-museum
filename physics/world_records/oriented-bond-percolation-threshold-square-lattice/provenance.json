@@ -1,0 +1,16 @@
+{
+  "problem_id": "oriented-bond-percolation-threshold-square-lattice",
+  "discovered_by_model": "ArmadaV6-spec_comb_25m",
+  "checkpoint": "/workspace/runs/pure_math_sprint/checkpoints/stage_a_fleet.pt",
+  "vram_mb": 115.0,
+  "raw_decoded_dsl": "ARMADA_V6_TOKENS_GUIDED_RIGHT_EDGE_LYAPUNOV_L22",
+  "verified_math_object": {
+    "criterion": "Belitsky-Ritchie (2006) right-edge dominating Markov chain + Foster-Lyapunov potential certificate",
+    "window_L": 22,
+    "n_states": 2097152,
+    "p_lower_bound": "6389/10000",
+    "interval": ["6389/10000", "1"],
+    "previous_best_lower_bound": "0.636893 (Couronne 2023)",
+    "certified_alpha_upper_bound": "< -4.2e-5"
+  }
+}

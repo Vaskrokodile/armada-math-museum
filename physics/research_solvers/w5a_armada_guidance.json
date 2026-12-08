@@ -1,0 +1,20 @@
+{
+  "model": "spec_comb_25m",
+  "checkpoint": "/workspace/runs/pure_math_sprint/checkpoints/stage_a_fleet.pt",
+  "device": "cuda",
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "timestamp": "2026-12-08T02:38:51Z",
+  "targets": {
+    "two-electron-atom-critical-nuclear-charge": {
+      "prompt": "PROBLEM two_electron_Zc HYLLERAAS",
+      "raw_decoded_dsl": ",2,3,3,2,2,2,3,3",
+      "num_generated_tokens": 16
+    },
+    "shastry-sutherland-dimer-phase-boundary": {
+      "prompt": "PROBLEM shastry_sutherland_gd CLUSTER_PSD",
+      "raw_decoded_dsl": "=[2,3,3,1,3,0,3,",
+      "num_generated_tokens": 16
+    }
+  }
+}

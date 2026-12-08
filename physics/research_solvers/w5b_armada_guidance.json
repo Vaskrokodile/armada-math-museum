@@ -1,0 +1,49 @@
+{
+  "discovered_by_model": "spec_comb_25m (Armada V6 CPU decode)",
+  "checkpoint": "/workspace/runs/pure_math_sprint/checkpoints/stage_a_fleet.pt",
+  "vram_used_gb_at_start": 43.09,
+  "timestamp": "2026-12-08T03:07:52Z",
+  "targets": {
+    "kagome-heisenberg-ground-state-energy": {
+      "goal": "<GOAL> KAGOME_SPIN_HALF_DUAL_LOWER_BOUND target_a=-0.454976 david_star_12_D6_translation_SOS </GOAL>",
+      "harmonics": [
+        12,
+        6,
+        3,
+        2,
+        1
+      ],
+      "decoded_proposals": [
+        {
+          "temp": 0.8,
+          "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>pd=2;sq=[0,1"
+        },
+        {
+          "temp": 0.8,
+          "raw_decoded_dsl": "<ACT><TOOL=HANKEL_RANK1>lo=4;cad=[(0"
+        }
+      ]
+    },
+    "square-lattice-heisenberg-ground-state-energy": {
+      "goal": "<GOAL> SQUARE_SPIN_HALF_DUAL_LOWER_BOUND target_a=-0.68 multicluster_D4_translation_SOS </GOAL>",
+      "harmonics": [
+        12,
+        10,
+        8,
+        4,
+        2,
+        1
+      ],
+      "decoded_proposals": [
+        {
+          "temp": 0.8,
+          "raw_decoded_dsl": "<ACT><TOOL=F2_SUMSETd=[(0,2,0,2;s"
+        },
+        {
+          "temp": 0.8,
+          "raw_decoded_dsl": "<ACT><TOOL=FINITE_CHECK>pZ=[0,2,3;"
+        }
+      ]
+    }
+  }
+}

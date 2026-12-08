@@ -1,0 +1,2 @@
+Verified 4129 exact integer supersolution inequalities across 1189 D6-canonical states.
+{"interval": ["4.80", "5.7175"]}
